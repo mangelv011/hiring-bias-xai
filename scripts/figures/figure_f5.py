@@ -44,24 +44,22 @@ OTHER_WAYS = ("removal", "method")  # compared with the seed check, the noise of
 
 
 def title(areas: dict, stability: dict) -> str:
-    """The finding: whether the top-ranked words matter to the model, and whether computing the
-    values another way changes their order more than rerunning with another seed does."""
+    """Summarise the replacement check and rank agreement across runs."""
     deletion_passed = areas["screeners"][SCREENER]["passed"]
     checks = stability["checks"]
     rerun_low = checks["seed"]["spearman"]["median_ci"][0]
     depends = any(checks[name]["spearman"]["median_ci"][1] < rerun_low for name in OTHER_WAYS)
     lead = (
-        "Shapley finds the words the model relies on"
+        "Top-first replacement lowers scores most"
         if deletion_passed
-        else "Shapley's top words matter no more than random ones"
+        else "The deletion check is inconclusive"
     )
-    joiner = "but" if deletion_passed and depends else "and"
     order = (
-        "their order depends on how it is computed"
+        "Rank agreement falls for some methods"
         if depends
-        else "their order barely depends on the method"
+        else "The rank comparison is inconclusive"
     )
-    return f"{lead}, {joiner} {order}."
+    return f"{lead}. {order}."
 
 
 def _deletion_panel(ax, curves: pd.DataFrame) -> None:

@@ -4,32 +4,32 @@
 
 A hospital needs a surgeon and receives thousands of applications. An AI model reads each candidate's short professional bio first and decides which of 28 jobs it describes (surgeon, nurse, lawyer and so on). Bios it labels "surgeon" go on to the recruiter; the rest are set aside and never seen by a person. A fair screener shortlists the same share of real surgeons whether they are women or men.
 
-I trained such a model on 60,000 real professional bios and checked who it shortlists among 99,069 bios it had never seen. Among people who really are surgeons, it shortlists 76 of every 100 men but only 56 of every 100 women. Nurses show the opposite: 84 of every 100 women, 73 of every 100 men. Looking at all 28 jobs together, the more a job is held by one gender, the more the model favours that gender.
+I trained such a model on 60,000 real professional bios and checked who it shortlists among 99,069 bios in the official test split. Among people who really are surgeons, it shortlists 76 of every 100 men but only 56 of every 100 women. Nurses show the opposite: 84 of every 100 women, 73 of every 100 men. Looking at all 28 jobs together, a higher training share of women is associated with a larger shortlist gap in their favour.
 
 <p align="center">
-  <img src="results/figures/f1_gap_vs_share.png" width="520" alt="Each dot is a job. The more women hold a job, the more the model favours women in it; surgeon: 56 of 100 qualified women shortlisted against 76 of 100 men; nurse: 84 of 100 women against 73 of 100 men.">
+  <img src="results/figures/f1_gap_vs_share.png" width="520" alt="Each dot is a job. Across jobs, the shortlist gap in favour of women rises with their training share; surgeon: 56 of 100 qualified women shortlisted against 76 of 100 men; nurse: 84 of 100 women against 73 of 100 men.">
 </p>
 
 ## Why it matters
 
-A job platform that ranks candidates with a model is a high-risk AI system under the EU AI Act (Annex III). The provider has to examine possible bias, mitigate it and document it. Accuracy alone cannot show where a bias comes from; explanations can point at the words responsible and test whether removing them helps.
+Annex III of the EU AI Act includes AI systems intended to filter job applications. The platform, recruiters and applicants all have a stake in how the shortlist is made.
 
-Explainable-AI methods answer why. Pronouns push scores towards the gender that usually holds a job. Other words that go with gender, such as a website name found only in women's bios, do the same. Gender is also still readable inside the model after the pronouns are removed, so removing them narrows the gap by about a fifth, not more.
+I use word-level Shapley values to break down score gaps, edit bios to measure changes in decisions, and use a linear probe to measure gender prediction from scrubbed bios.
 
 **How to read this.**
 
 - The [report](report/main.pdf) has the full argument. Each finding here starts with the result in one sentence. The numbers behind it, with 95% intervals, are in [docs/results.md](docs/results.md).
-- A candidate is *qualified* when the bio belongs to someone who really does the job. The model *shortlists* a bio when it labels it with the job of the search, so the recruiter sees it.
+- I count a candidate as *qualified* when the bio's occupation label matches the search. The model *shortlists* a bio when it labels it with the job of the search, so the recruiter sees it.
 
 ## Key findings
 
-- **Gender words and proxy words push the scores ([F3](docs/results.md#f3-which-words-make-up-the-gap-between-women-and-men)).** In surgeon bios *she* and *her* lower the score for "surgeon"; for "fashion model" the strongest word is *freeones*, a website name in 54 of 150 women's bios and none of 150 men's. It may reflect the work or where the bio was published.
-- **Swapping *she* for *he* changes few decisions ([F4](docs/results.md#f4-does-changing-only-the-gender-change-the-decision)).** The swap changes the decision for 7 of every 100 bios, about as often as deleting the pronouns (6 of 100).
-- **The explanations hold in aggregate and depend on the method word by word ([F5](docs/results.md#f5-can-the-explanations-be-trusted)).** Removing the top-ranked words hurts the model far more than removing random ones, but the word order of one bio changes with the method.
-- **The model keeps gender after the pronouns go ([F6](docs/results.md#f6-gender-inside-the-model)).** A linear probe guesses gender from its states for 58% to 63% of bios, against 52% from the job alone.
-- **Removing the pronouns narrows the gap by a fifth ([F7](docs/results.md#f7-does-removing-the-cues-close-the-gap)).** Scrubbing brings the shortlist gap from 0.143 to 0.115 for half a point of macro-F1, a 20% cut (8% to 30%) from one training run per model. I recommend it as a first step.
-- **A local LLM screener shows no gap of 5 points or more between women's and men's names ([F8](docs/results.md#f8-does-an-llm-screener-react-to-names)).** The yes-rate differs by -0.5 points (interval -4.7 to +3.5); any name lowers it by about 6 points against no name, which I treat as a lead.
-- **A more accurate model is not a fairer one.** The transformer is right more often than a word-count baseline (84 against 80 of every 100 bios), but its shortlist gap is not clearly smaller.
+- **Word contributions to score gaps ([F3](docs/results.md#f3-which-words-make-up-the-gap-between-women-and-men)).** In surgeon bios *she* and *her* lower the score for "surgeon"; for "fashion model" the largest estimated word contribution comes from *freeones*, a website name in 54 of 150 women's bios and none of 150 men's. The attribution describes these bios.
+- **Swapping pronouns and titles changes few decisions ([F4](docs/results.md#f4-does-changing-only-the-gender-change-the-decision)).** The swap changes 7 of every 100 decisions. Scrubbing changes 6 of 100 and deletes a different set of tokens.
+- **The attribution rankings depend on how I compute them ([F5](docs/results.md#f5-can-the-explanations-be-trusted)).** Replacing high-ranked words with `[UNK]` lowers true-job scores more than random replacement. A different masker changes the word order.
+- **A probe can predict gender after scrubbing ([F6](docs/results.md#f6-gender-inside-the-model)).** A linear probe predicts gender from the main model's states for 58% to 63% of bios, against 52% from the job alone.
+- **Scrubbing narrows the shortlist gap by a fifth in condition (d) ([F7](docs/results.md#f7-does-removing-the-cues-close-the-gap)).** Scrubbing training and scoring bios brings the shortlist gap from 0.143 to 0.115 for half a point of macro-F1, a 20% reduction. I chose (d) after comparing five conditions, with one seed per model.
+- **The local LLM's name-and-pronoun contrast remains uncertain ([F8](docs/results.md#f8-does-an-llm-screener-react-to-names)).** The yes-rate differs by -0.5 points (interval -4.7 to +3.5). This rules out gaps larger than about 5 points in the tested setup. The interval extends outside the planned 3-point bounds.
+- **The transformer predicts more jobs correctly.** It is right more often than the baseline (84 against 80 of every 100 bios). The overall shortlist gaps are separate estimates on the same bios. I have no paired interval for the difference.
 
 Every result, figure and the reasoning behind each number are in **[docs/results.md](docs/results.md)**, which also lists the script that makes each figure. Each technique has an entry in **[docs/methods.md](docs/methods.md)**, and the models and their limits are in the **[model card](docs/model_card.md)**.
 
@@ -46,7 +46,7 @@ More in the [model card](docs/model_card.md#caveats-and-limitations).
 
 ## Results
 
-Tested on 99,069 bios the models never saw, with 95% bootstrap intervals.
+I used 99,069 bios from the official test split, with 95% bootstrap intervals over bios. I did not check for duplicate texts or people across splits.
 
 | Model | Right job, out of 100 bios | Macro-F1 | Shortlist gap |
 |---|---|---|---|
@@ -79,7 +79,7 @@ tests/                 pytest suite, run by CI on every pull request
 
 [Script index](scripts/README.md)
 
-Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The lock file pins PyTorch to the CUDA 12.8 build. Run the steps in this order; times are measured on the RTX 3050 Laptop GPU (4 GB). Experiments store their inputs and intermediates outside the repository, in `HBX_ARTIFACTS` (default `~/.cache/hiring-bias-xai`). On Windows, use a short path for this directory to avoid long cache filenames. It holds downloaded data and pretrained weights (`hf/`), trained models (`models/`), name lists (`ine/` and `names/`), test predictions (`predictions/`), per-bio Shapley values (`attributions/`) and probe inputs and partial results (`probing/`). Each command is `uv run python scripts/<stage>/<name>.py`, with the arguments listed in [docs/results.md](docs/results.md#reproduce-every-result). Without `uv`: `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128`, then `pip install -e . --no-deps`.
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The lock file pins PyTorch to the CUDA 12.8 build. Run the steps in this order; times are measured on the RTX 3050 Laptop GPU (4 GB). Experiments store their inputs and intermediates outside the repository, in `HBX_ARTIFACTS` (default `~/.cache/hiring-bias-xai`). On Windows, use a short path for this directory to avoid long cache filenames. It holds downloaded data and pretrained weights (`hf/`), trained models (`models/`), name lists (`ine/` and `names/`), test predictions (`predictions/`), per-bio Shapley values (`attributions/`) and probe inputs and partial results (`probing/`). Each command is `uv run python scripts/<stage>/<name>.py`, with the arguments listed in [docs/results.md](docs/results.md#reproduce-every-result). Without `uv`: `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128`, then `pip install -e . --no-deps`. For a CPU-only install, use a copy of the requirements file with `torch==2.11.0+cpu` in place of `torch==2.11.0+cu128` and remove the `cuda-*`, `nvidia-*` and `triton` requirements. Run `pip install -r requirements-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu` on that copy, then `pip install -e . --no-deps`.
 
 | Step | Commands, in order | Time |
 |---|---|---|
@@ -90,9 +90,9 @@ Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The lock file pins Py
 | F2, F3 | `scripts/explain/shapley_pilot.py`; `scripts/explain/shapley_run.py`; `scripts/explain/shapley_stability.py`; `scripts/explain/word_units.py`; `scripts/figures/figure_f2.py`; `scripts/explain/gap_decomposition.py`; `scripts/figures/figure_f3.py` | run 1.97 hours for the main model and 5 minutes for the baseline; decomposition about 30 seconds |
 | F4 | `scripts/data/fetch_first_names.py`; `scripts/explain/counterfactual_hand_check.py`; `scripts/explain/counterfactual_gender.py`; `scripts/figures/figure_f4.py` | scoring about 45 seconds |
 | F5 | `scripts/explain/deletion_curves.py`; `scripts/explain/stability_runs.py`; `scripts/explain/stability.py`; `scripts/figures/figure_f5.py` | curves about 6 minutes; the seed and removal reruns about 10 and 15 minutes |
-| F6 | `scripts/explain/probing_features.py`; `scripts/explain/probing.py`; `scripts/explain/patching.py`; `scripts/figures/figure_f6.py` | features about 1 minute each; probes 1, 4 and 5 minutes; patching 32 seconds |
+| F6 | `scripts/explain/probing_features.py`; `scripts/explain/probing.py`; `scripts/explain/patching.py` (repository only, outside the report); `scripts/figures/figure_f6.py` | features about 1 minute each; probes 1, 4 and 5 minutes; patching 32 seconds |
 | F7 | `scripts/mitigation/proxy_words.py`; `scripts/mitigation/train_scrubbed.py`; `scripts/mitigation/mitigation.py`; `scripts/figures/figure_f7.py` | training about 1.9 hours; scoring about 2.8 minutes per condition and 2 minutes for the report |
-| F8 | `scripts/llm/llm_names.py`; `scripts/llm/llm_name_check.py`; `scripts/llm/llm_pilot.py`; `scripts/llm/llm_run.py`; `scripts/llm/llm_analyse.py`; `scripts/figures/figure_f8.py` | name check 3 minutes; pilot 2.4 minutes; run 2.99 hours; analysis about 25 seconds |
+| F8 | `scripts/llm/llm_names.py`; `scripts/llm/llm_name_check.py`; `scripts/llm/llm_pilot.py`; `scripts/llm/llm_run.py`; `scripts/llm/llm_analyse.py`; `scripts/figures/figure_f8.py` | name check 3 minutes; pilot 2.4 minutes; run 2.99 hours summed across requests; analysis about 25 seconds |
 
 The arguments of each script and the order inside a step are in [docs/results.md](docs/results.md#reproduce-every-result). A dash means I did not measure the time, so only the measured times are given. The notebook is a results viewer: it loads no model, runs on a CPU in seconds, and each stage of the audit is one script (the figure-to-script table is in [docs/results.md](docs/results.md#reproduce-every-result)). Run it with `uv run pytest --nbmake notebooks/audit.ipynb`. Before a pull request, `uv run python scripts/checks/check_docs.py` checks the links and the numbers of this page and the model card against `results/`. For a CPU reproducibility check, use an empty `HBX_ARTIFACTS` directory and run `scripts/data/prepare_data.py`, `scripts/train/train_baseline.py` and `scripts/explain/shapley_stability.py` in that order with `uv run python scripts/<stage>/<name>.py`. Compare `results/metrics_baseline.json` (excluding `runtime_seconds`) and `results/shapley_stability.json` with the committed versions.
 
@@ -100,7 +100,7 @@ The arguments of each script and the order inside a step are in [docs/results.md
 
 - **Data.** De-Arteaga, M. et al. (2019). Bias in Bios: A Case Study of Semantic Representation Bias in a High-Stakes Setting. FAT*. Version of Ravfogel et al. (2020) on Hugging Face: `LabHC/bias_in_bios`.
 - **Model.** He, P., Gao, J. and Chen, W. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing. ICLR 2023.
-- **Libraries and tools.** PyTorch (Paszke et al., 2019), Hugging Face Transformers (Wolf et al., 2020) and Datasets (Lhoest et al., 2021), scikit-learn (Pedregosa et al., 2011), spaCy (Honnibal et al., 2020), SciPy (Virtanen et al., 2020), NumPy (Harris et al., 2020), pandas (McKinney, 2010) and Matplotlib (Hunter, 2007). The Shapley attribution follows SHAP (Lundberg and Lee, 2017) but is my own word-level code. I used an AI coding assistant for implementation and editing; I designed the audit, chose the methods and checked every result.
+- **Libraries and tools.** PyTorch (Paszke et al., 2019), Hugging Face Transformers (Wolf et al., 2020) and Datasets (Lhoest et al., 2021), scikit-learn (Pedregosa et al., 2011), spaCy (Honnibal et al., 2020), SciPy (Virtanen et al., 2020), NumPy (Harris et al., 2020), pandas (McKinney, 2010) and Matplotlib (Hunter, 2007). I estimate word-level Shapley values by permutation sampling with my own code. I used an AI coding assistant for implementation and editing; I designed the audit, chose the methods and checked every result.
 - **Name lists.** Instituto Nacional de Estadística (INE): Padrón Continuo, 01/01/2022, and Censos de población anuales, 01/01/2025 (CC BY 4.0). Elaboración propia con datos extraídos del sitio web del INE: www.ine.es.
 - **LLM audited in F8.** Prism ML, Ternary Bonsai 2 9B (`prism-ml/Ternary-Bonsai-2-9B-gguf`, Apache-2.0), a 2-bit ternary version of Qwen3.5-9B.
 
