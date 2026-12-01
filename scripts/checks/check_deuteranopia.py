@@ -1,4 +1,6 @@
-"""Write a PNG as a deuteranope sees it: `python scripts/check_deuteranopia.py in.png out.png`."""
+"""Write a PNG as a deuteranope sees it.
+
+`python scripts/checks/check_deuteranopia.py in.png out.png`."""
 
 import sys
 from pathlib import Path

@@ -11,7 +11,7 @@ from fakes import Hashed
 from hiring_bias_xai import attribution, data
 from hiring_bias_xai.models import DebertaModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "stability_runs.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "stability_runs.py"
 PILOT = {
     "chosen": {"method": "shapley", "removal": "delete", "n_permutations": 3},
     "inference_batch_size": 16,

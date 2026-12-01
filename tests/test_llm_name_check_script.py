@@ -7,7 +7,7 @@ from fakes import FakeLLMServer
 
 from hiring_bias_xai import llm_audit, results
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm_name_check.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_name_check.py"
 GROUPS = {
     "Spain": (["Antonio", "Maria"], ["Garcia", "Lopez"]),
     "Morocco": (["Mohamed", "Fatima"], ["Benali", "Tahiri"]),

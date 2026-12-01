@@ -1,6 +1,8 @@
-"""Mean-pooled hidden states of scrubbed bios, the input of the probes (`scripts/probing.py`).
+"""Mean-pooled hidden states of scrubbed bios, the input of the probes
+(`scripts/explain/probing.py`).
 
-`python scripts/probing_features.py <model>` with model `pretrained` (DeBERTa-v3-small before any
+`python scripts/explain/probing_features.py <model>` with model `pretrained` (DeBERTa-v3-small
+before any
 fine-tuning, same tokenizer and maximum length) or `deberta` (the main model). It encodes 10,000
 scrubbed train bios, a stratified sample of the training subsample whose ids go to
 `results/probing_train_ids.csv`, and the scrubbed showcase subset. For each bio it keeps the

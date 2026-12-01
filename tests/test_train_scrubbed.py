@@ -9,7 +9,7 @@ import torch
 from hiring_bias_xai import data, training
 from hiring_bias_xai.models import DebertaModel, _deberta_folder
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train_scrubbed.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "train_scrubbed.py"
 MAIN_METRICS = Path(__file__).resolve().parents[1] / "results" / "metrics_deberta.json"
 
 # On the scrubbed bios a nurse says alpha and a surgeon says gamma. The original bios say the

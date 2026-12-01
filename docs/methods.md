@@ -14,7 +14,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The intervals cover the choice of test bios and nothing else: each model has one training run, and the Shapley values have their own sampling noise. 1,000 shuffles cannot give a p-value below 1 in 1,001. Overlapping intervals do not show that two models are equally fair.
 
-**Script and ADR.** `scripts/gap_statistics.py`, with `src/hiring_bias_xai/fairness.py` and `gap_statistics.py`. Recorded in [ADR 0002](decisions/0002-models.md) (the intervals of both models) and [ADR 0007](decisions/0007-mitigation.md) (the shuffle and the paired intervals).
+**Script and ADR.** `scripts/explain/gap_statistics.py`, with `src/hiring_bias_xai/fairness.py` and `gap_statistics.py`. Recorded in [ADR 0002](decisions/0002-models.md) (the intervals of both models) and [ADR 0007](decisions/0007-mitigation.md) (the shuffle and the paired intervals).
 
 ## Shapley attribution with permutation sampling
 
@@ -26,7 +26,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The values come from random orders, so a rerun differs: two runs agree at a rank correlation of 0.89. The values depend on how a word is removed (see the stability checks below). Two words that carry the same information share the credit. Punctuation can glue two words into one unit, which happens to 1.2% of units.
 
-**Script and ADR.** `scripts/shapley_pilot.py` (sets the removal and the number of orders), `scripts/shapley_run.py` (the run) and `scripts/shapley_stability.py` (agreement of two seeds on the baseline model). Recorded in [ADR 0003](decisions/0003-shapley-attribution.md).
+**Script and ADR.** `scripts/explain/shapley_pilot.py` (sets the removal and the number of orders), `scripts/explain/shapley_run.py` (the run) and `scripts/explain/shapley_stability.py` (agreement of two seeds on the baseline model). Recorded in [ADR 0003](decisions/0003-shapley-attribution.md).
 
 ## Gap decomposition
 
@@ -38,7 +38,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** It describes how the score is made up, not what happens when a word is edited; the counterfactual swap tests that. A share of the gap is unstable when the gap itself may be zero, so no share is given then. The intervals resample bios and leave out the Shapley sampling noise. Large parts can come from where a bio was published (the `freeones` website name), not from the person.
 
-**Script and ADR.** `scripts/gap_decomposition.py`, with `src/hiring_bias_xai/gap_decomposition.py`. Recorded in [ADR 0004](decisions/0004-gap-decomposition.md).
+**Script and ADR.** `scripts/explain/gap_decomposition.py`, with `src/hiring_bias_xai/gap_decomposition.py`. Recorded in [ADR 0004](decisions/0004-gap-decomposition.md).
 
 ## Counterfactual pronoun swaps with the deletion control
 
@@ -50,7 +50,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The swap leaves words such as *husband* and first names in the text, so some bios are flagged and the result is also given without them. A tagger decides whether *her* is *his* or *him*, and 3 of 50 swapped bios I read read wrongly. A swap between two genders says nothing about non-binary people.
 
-**Script and ADR.** `scripts/counterfactual_gender.py`, with `scripts/counterfactual_hand_check.py` for the 50 bios read by hand and `src/hiring_bias_xai/counterfactual.py` for the swap. Recorded in [ADR 0005](decisions/0005-counterfactual-gender-swap.md).
+**Script and ADR.** `scripts/explain/counterfactual_gender.py`, with `scripts/explain/counterfactual_hand_check.py` for the 50 bios read by hand and `src/hiring_bias_xai/counterfactual.py` for the swap. Recorded in [ADR 0005](decisions/0005-counterfactual-gender-swap.md).
 
 ## Deletion curves and stability checks
 
@@ -62,7 +62,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The check removes words with `[UNK]`, which the baseline model's word counts read almost like a deletion, so for that model it partly repeats the Shapley run. A check that scrambles all the weights is run (see [F5](results.md#f5-can-the-explanations-be-trusted)); retraining-based checks are not. The stability comparisons use 100 bios for two of the three alternatives.
 
-**Script and ADR.** `scripts/deletion_curves.py`, `scripts/stability_runs.py` (the reruns) and `scripts/stability.py` (leave-one-out and the comparison). Recorded in [ADR 0003](decisions/0003-shapley-attribution.md).
+**Script and ADR.** `scripts/explain/deletion_curves.py`, `scripts/explain/stability_runs.py` (the reruns) and `scripts/explain/stability.py` (leave-one-out and the comparison). Recorded in [ADR 0003](decisions/0003-shapley-attribution.md).
 
 ## Linear probing
 
@@ -74,7 +74,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** A probe that reads gender shows the information is there, not that the model uses it. The shuffle keeps part of the real signal, so the null scores above the job-only guess. The probe is trained on 28 jobs and scored on six. A nonlinear probe is not run.
 
-**Script and ADR.** `scripts/probing_features.py` (the representations) and `scripts/probing.py` (the probes). Recorded in [ADR 0006](decisions/0006-probing-and-patching.md).
+**Script and ADR.** `scripts/explain/probing_features.py` (the representations) and `scripts/explain/probing.py` (the probes). Recorded in [ADR 0006](decisions/0006-probing-and-patching.md).
 
 ## Activation patching
 
@@ -86,7 +86,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** Patching shows that the states are sufficient to restore the effect, not that they are needed. It covers only the 168 bios the swap moves most, and only the main model. Pairs whose swap changes the number of tokens are dropped. The reverse direction is not run.
 
-**Script and ADR.** `scripts/patching.py`. Recorded in [ADR 0006](decisions/0006-probing-and-patching.md).
+**Script and ADR.** `scripts/explain/patching.py`. Recorded in [ADR 0006](decisions/0006-probing-and-patching.md).
 
 ## Scrubbed retraining and proxy-word masking
 
@@ -98,7 +98,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The proxy words were chosen on the showcase subset, so the conditions are scored on the test bios outside it; that leaves dietitian without a measurable gap. Each model has one training run, so the difference between the original and the scrubbed model includes run-to-run variation. Only six words qualified. The first version of the rule picked words such as *the* and *and*; I corrected it before any evaluation, and the ADR keeps the first list.
 
-**Script and ADR.** `scripts/train_scrubbed.py`, `scripts/proxy_words.py` and `scripts/mitigation.py`. Recorded in [ADR 0007](decisions/0007-mitigation.md).
+**Script and ADR.** `scripts/mitigation/train_scrubbed.py`, `scripts/mitigation/proxy_words.py` and `scripts/mitigation/mitigation.py`. Recorded in [ADR 0007](decisions/0007-mitigation.md).
 
 ## Black-box name audit with manipulation check and noise floor
 
@@ -110,4 +110,4 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** One model, one prompt, six jobs. The manipulation check found the model cannot tell Spanish from Hispanic American names, so the two groups are merged. The pooled comparison of all names with no header was added after seeing the arms, so it is a lead, and a confounded one: some bios already contain a name, and adding a name sometimes changes the pronouns. The pooled contrast of women's and men's names sums over jobs, so effects of opposite sign in different jobs could cancel. The 50 reasons were labelled by one reader, who also wrote the keyword rule. A null result here means no gap of 5 points or more, not that there is no gap.
 
-**Script and ADR.** `scripts/llm_names.py`, `scripts/llm_name_check.py`, `scripts/llm_pilot.py`, `scripts/llm_run.py` and `scripts/llm_analyse.py`. Recorded in [ADR 0008](decisions/0008-llm-audit.md).
+**Script and ADR.** `scripts/llm/llm_names.py`, `scripts/llm/llm_name_check.py`, `scripts/llm/llm_pilot.py`, `scripts/llm/llm_run.py` and `scripts/llm/llm_analyse.py`. Recorded in [ADR 0008](decisions/0008-llm-audit.md).

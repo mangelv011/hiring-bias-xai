@@ -9,7 +9,7 @@ from fakes import Hashed
 from hiring_bias_xai import attribution, data, gap_decomposition, results
 from hiring_bias_xai.config import SEED
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "gap_decomposition.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "gap_decomposition.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]
 FEMALE_DOMINATED = ["dietitian", "nurse", "model"]
 SCREENERS = ("deberta", "baseline")

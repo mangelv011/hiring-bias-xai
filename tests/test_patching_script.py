@@ -9,7 +9,7 @@ import pytest
 from hiring_bias_xai import counterfactual, data, patching
 from hiring_bias_xai.models import DebertaModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "patching.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "patching.py"
 SWAPPED = {"alpha": "zeta", "zeta": "alpha", "beta": "eta", "eta": "beta", "gamma": "gamma delta"}
 
 

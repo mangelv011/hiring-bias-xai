@@ -16,7 +16,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f7.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f7.py"
 
 
 def _load_script():

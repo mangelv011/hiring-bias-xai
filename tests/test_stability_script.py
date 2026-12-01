@@ -10,7 +10,7 @@ from fakes import BagOfWords
 from hiring_bias_xai import attribution, data
 from hiring_bias_xai import explanation_checks as checks
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "stability.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "stability.py"
 NURSE = data.OCCUPATIONS.index("nurse")
 WEIGHTS = {f"w{i}": float(i - 4) for i in range(16)}
 VARIANTS = ("deberta", "deberta-seed7", "deberta-unk", "deberta-random")

@@ -3,7 +3,8 @@
 Both use the main model. The removal pilot drops a share of the words of dev bios at random with
 each removal and compares the macro-F1 drop. The cost pilot runs Shapley on showcase-subset bios
 with several permutation counts and two seeds each, and measures time and agreement between seeds.
-`results/shapley_pilot.json` holds both with their rules and the choices `shapley_run.py` reads.
+`results/shapley_pilot.json` holds both with their rules and the choices
+`scripts/explain/shapley_run.py` reads.
 """
 
 import time
@@ -11,11 +12,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.stats import spearmanr
 from sklearn.metrics import f1_score
 
 from hiring_bias_xai import attribution, data, results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
+from hiring_bias_xai.explanation_checks import spearman_correlation
 from hiring_bias_xai.models import DebertaModel
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -106,12 +107,6 @@ def choose_permutations(median_spearman: dict, threshold: float) -> tuple[int, b
     return max(median_spearman), False
 
 
-def _spearman(one: np.ndarray, other: np.ndarray) -> float:
-    if len(one) < 2 or np.ptp(one) == 0 or np.ptp(other) == 0:
-        return float("nan")
-    return float(spearmanr(one, other).statistic)
-
-
 def cost_pilot(model, subset, removal: str, n_full_run: int) -> dict:
     texts, targets = list(subset["text"]), list(subset["occupation"])
     model.logits(texts[:8])  # the first calls are slower: keep that out of the timings
@@ -119,7 +114,8 @@ def cost_pilot(model, subset, removal: str, n_full_run: int) -> dict:
     for count in PERMUTATIONS:
         runs = [attribution.shapley(model, texts, targets, count, removal, seed) for seed in SEEDS]
         rhos = [
-            _spearman(one.values, other.values) for one, other in zip(runs[0], runs[1], strict=True)
+            spearman_correlation(one.values, other.values)
+            for one, other in zip(runs[0], runs[1], strict=True)
         ]
         defined = [rho for rho in rhos if not np.isnan(rho)]
         medians[count] = float(np.median(defined)) if defined else None

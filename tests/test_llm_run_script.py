@@ -19,7 +19,7 @@ from hiring_bias_xai import (
 )
 from hiring_bias_xai.config import SEED
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm_run.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_run.py"
 JOBS = ["dietitian", "nurse", "model", "surgeon", "software_engineer", "composer"]
 POOL = {
     "first_names": {"female": ["Maria", "Ana"], "male": ["Juan", "Luis"]},

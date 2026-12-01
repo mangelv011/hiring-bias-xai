@@ -1,6 +1,6 @@
 # 0004. Gap decomposition: how the score gap splits over words
 
-Status: accepted. Implemented in `src/hiring_bias_xai/gap_decomposition.py`, run by `scripts/gap_decomposition.py`.
+Status: accepted. Implemented in `src/hiring_bias_xai/gap_decomposition.py`, run by `scripts/explain/gap_decomposition.py`.
 
 ## Context
 
@@ -21,7 +21,7 @@ Per screener and showcase occupation `o`, on the showcase subset, using the stor
 - **Unstable shares**: a share divides by the total gap, so it is unstable when the total gap is near 0. The rule: the 95% interval of the sum of `D` includes 0. The run prints a warning, `gap_unstable` is true, and F3 gives no share for that occupation. When the total gap is exactly 0 in the sample the share is empty (`null`); a resample with a total of exactly 0 is left out of the percentiles.
 - **Usage and weight**: `D = f_F m_F - f_M m_M = (f_F - f_M) * mean(m) + mean(f) * (m_F - m_M)`, with `f` the share of bios that contain the word, `m` its mean value when present, and means over the two genders. The first term is how much more one group uses the word, the second how differently it is weighted. A word absent from a group has no `m` there; its frequency is 0, so the split counts it as 0 and stays exact.
 - **Gendered**: `data.is_gendered_word` on the word. The gender-word sum is the sum of `D` over those words, with the same bootstrap interval. It needs no division, so it exists when the total gap is near 0. The gender-word share is that sum over the sum of `D`.
-- **F3**: two panels, the male-dominated and the female-dominated showcase occupation with the largest absolute score gap of the main model. The rule is fixed in `scripts/figure_f3.py` and the picks are recorded in `results/f3_panels.json`. The title states the gender-word sum of each panel (below or above men's, or within noise when its interval includes 0), not a share, so it holds where the total gap is not distinguishable from 0.
+- **F3**: two panels, the male-dominated and the female-dominated showcase occupation with the largest absolute score gap of the main model. The rule is fixed in `scripts/figures/figure_f3.py` and the picks are recorded in `results/f3_panels.json`. The title states the gender-word sum of each panel (below or above men's, or within noise when its interval includes 0), not a share, so it holds where the total gap is not distinguishable from 0.
 
 ## Alternatives considered
 

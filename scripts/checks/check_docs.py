@@ -1,4 +1,4 @@
-"""Check the written documents against the repository: `python scripts/check_docs.py`.
+"""Check the written documents against the repository: `python scripts/checks/check_docs.py`.
 
 Reads files of this repository only and makes no network calls. Exits with 1 and prints one line
 per problem when a link, an image path or a heading anchor does not resolve.
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import unquote
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 FENCE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -29,10 +29,11 @@ EXTERNAL = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
 
 def documents(root: Path) -> list[Path]:
-    """README.md, the pages of docs/ and the decision records, in a fixed order."""
+    """README.md, docs pages, decision records and the script index, in a fixed order."""
     found = [root / "README.md"]
     found += sorted((root / "docs").glob("*.md"))
     found += sorted((root / "docs" / "decisions").glob("*.md"))
+    found.append(root / "scripts" / "README.md")
     return [path for path in found if path.is_file()]
 
 
@@ -1391,21 +1392,23 @@ ALLOWED: list[Allowed] = [
     ),
     Allowed(README, r"arXiv:2111\.09543|CC BY 4\.0|01/01/20(?:22|25)", "the citations"),
     Allowed(README, r"about 3 minutes", "the fast test suite, measured on the laptop"),
-    Allowed(README, r"about 30 seconds", "gap_decomposition.py, docs/results.md"),
-    Allowed(README, r"about 45 seconds", "counterfactual_gender.py, docs/results.md"),
+    Allowed(README, r"about 30 seconds", "scripts/explain/gap_decomposition.py, docs/results.md"),
+    Allowed(
+        README, r"about 45 seconds", "scripts/explain/counterfactual_gender.py, docs/results.md"
+    ),
     Allowed(
         README,
         r"about 6 minutes|about 10 and 15 minutes",
         "deletion curves and reruns, docs/results.md",
     ),
-    Allowed(README, r"about 1 minute each", "probing_features.py, docs/results.md"),
-    Allowed(README, r"about 1\.9 hours", "train_scrubbed.py, docs/results.md"),
+    Allowed(README, r"about 1 minute each", "scripts/explain/probing_features.py, docs/results.md"),
+    Allowed(README, r"about 1\.9 hours", "scripts/mitigation/train_scrubbed.py, docs/results.md"),
     Allowed(
         README,
         r"about 2\.8 minutes per condition and 2 minutes for",
-        "mitigation.py, docs/results.md",
+        "scripts/mitigation/mitigation.py, docs/results.md",
     ),
-    Allowed(README, r"about 25 seconds", "llm_analyse.py, docs/results.md"),
+    Allowed(README, r"about 25 seconds", "scripts/llm/llm_analyse.py, docs/results.md"),
     Allowed(
         REPORT,
         r"257,478 train, 39,642 dev",

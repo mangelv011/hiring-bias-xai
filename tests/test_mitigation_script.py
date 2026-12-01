@@ -9,7 +9,7 @@ import pytest
 from hiring_bias_xai import config, data, fairness, gap_statistics, results
 from hiring_bias_xai.models import DebertaModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "mitigation.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]
 FEMALE_DOMINATED = ["dietitian", "nurse", "model"]
 SHOWCASE = MALE_DOMINATED + FEMALE_DOMINATED

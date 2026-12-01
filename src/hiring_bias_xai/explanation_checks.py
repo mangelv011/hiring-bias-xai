@@ -111,6 +111,13 @@ def bootstrap_ci(
 TOP = 10
 
 
+def spearman_correlation(one: np.ndarray, other: np.ndarray) -> float:
+    """Spearman correlation, or NaN when a rank vector is too short or constant."""
+    if len(one) < 2 or np.ptp(one) == 0 or np.ptp(other) == 0:
+        return float("nan")
+    return float(spearmanr(one, other).statistic)
+
+
 def rank_agreement(one: np.ndarray, other: np.ndarray, top: int = TOP) -> tuple[float, float]:
     """Spearman correlation over all words, and top-`top` overlap, of two value vectors.
 

@@ -8,7 +8,7 @@ import pytest
 from hiring_bias_xai import data
 from hiring_bias_xai.models import DebertaModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "probing_features.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "probing_features.py"
 WORDS = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"]
 
 

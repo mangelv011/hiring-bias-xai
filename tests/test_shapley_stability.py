@@ -10,7 +10,7 @@ from scipy.stats import spearmanr
 
 from hiring_bias_xai import attribution, data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "shapley_stability.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_stability.py"
 
 
 def _load_script():

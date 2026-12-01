@@ -9,7 +9,7 @@ import pytest
 
 from hiring_bias_xai import counterfactual, data, first_names
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "probing.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "probing.py"
 N_TRAIN, N_TEST, N_LAYERS = 80, 40, 3
 N_PERMUTATIONS = 5
 

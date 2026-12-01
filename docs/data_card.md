@@ -1,11 +1,11 @@
 # Data card: Bias in Bios
 
-Follows the questions of Gebru et al., "Datasheets for Datasets" (2021), cut to what this project needs. Terms follow [GLOSSARY.md](../GLOSSARY.md). Every number below comes from `results/data_summary.json` and `results/showcase_occupations.json`, produced by `scripts/prepare_data.py`, unless a sentence says otherwise.
+Follows the questions of Gebru et al., "Datasheets for Datasets" (2021), cut to what this project needs. Terms follow [GLOSSARY.md](../GLOSSARY.md). Every number below comes from `results/data_summary.json` and `results/showcase_occupations.json`, produced by `scripts/data/prepare_data.py`, unless a sentence says otherwise.
 
 ## Source
 
 - Dataset: Bias in Bios (De-Arteaga et al., 2019), in the version of Ravfogel et al. (2020) published as `LabHC/bias_in_bios` on Hugging Face.
-- Pinned revision: `052f01de644dba841176e0449528b41f27d94a61`. To move to another revision, change the pin in `src/hiring_bias_xai/data.py` and rerun `scripts/prepare_data.py`.
+- Pinned revision: `052f01de644dba841176e0449528b41f27d94a61`. To move to another revision, change the pin in `src/hiring_bias_xai/data.py` and rerun `scripts/data/prepare_data.py`.
 - Licence: MIT (dataset card). The Ravfogel version leaves out 5,557 bios of the original release that were no longer available.
 - The cache lives outside the repository, in `HBX_ARTIFACTS` (default `~/.cache/hiring-bias-xai`). Git tracks no raw data.
 - Columns: `hard_text` (the bio), `profession` (0 to 27), `gender` (0 or 1). The module renames them `text`, `occupation` and `gender` and maps the integers to names with the coding below.
@@ -48,7 +48,7 @@ Full counts per split, occupation and gender, and the share of women per occupat
 Used by the counterfactual swap ([ADR 0005](decisions/0005-counterfactual-gender-swap.md)) to flag bios that contain a first name. It is not part of Bias in Bios.
 
 - Source: US Social Security Administration, national baby names, 1880 to 2025 (`names.zip`, files `yobYYYY.txt` with `name,sex,count`). Licence: public domain as a work of the US federal government; the SSA page refused automated access, so this was not re-read there. Attribution: Social Security Administration, "Beyond the Top 1000 Names" national data.
-- The SSA server returns HTTP 403 to scripts, so the pinned copy is an Internet Archive capture of the same URL (`url` and `sha256` in `results/first_names.json`). `scripts/fetch_first_names.py` downloads it, checks the sha256 before reading anything, parses the `yobYYYY.txt` members as text in memory and writes the names with at least 10,000 births over all years and both sexes (2,808 names) to `HBX_ARTIFACTS/names/first_names.txt`. A different hash stops the script.
+- The SSA server returns HTTP 403 to scripts, so the pinned copy is an Internet Archive capture of the same URL (`url` and `sha256` in `results/first_names.json`). `scripts/data/fetch_first_names.py` downloads it, checks the sha256 before reading anything, parses the `yobYYYY.txt` members as text in memory and writes the names with at least 10,000 births over all years and both sexes (2,808 names) to `HBX_ARTIFACTS/names/first_names.txt`. A different hash stops the script.
 - Limits: US births only, so names common elsewhere are missing. Some surnames and place names are also first names (Lee, Anderson, Austin); the flag counts a name only when the entity recogniser reads it as a person.
 
 ## Known issues

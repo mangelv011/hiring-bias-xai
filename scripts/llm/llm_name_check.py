@@ -4,7 +4,8 @@ Each full name is a first name from `results/llm/names.json` with a few surnames
 group, drawn with the global seed. The model guesses its origin and gender from the name alone.
 `results/llm/name_check.json` holds both confusion matrices, the merge decision (the rule of
 ADR 0008, `llm_audit.merge_decision`), the number of calls and the time they took. Every call is
-kept in `results/llm/name_check.jsonl`, so a rerun asks nothing again. Needs `llm_names.py` run
+kept in `results/llm/name_check.jsonl`, so a rerun asks nothing again. Needs
+`scripts/llm/llm_names.py` run
 first and the LLM server up.
 """
 

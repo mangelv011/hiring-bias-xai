@@ -15,7 +15,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f6.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f6.py"
 
 
 @pytest.fixture(scope="module")
@@ -46,7 +46,8 @@ def _row(model, layer, subset, accuracy):
 
 @pytest.fixture
 def probing():
-    """A csv as `scripts/probing.py` writes it, with rows the figure must ignore: the unflagged
+    """A csv as `scripts/explain/probing.py` writes it, with rows the figure must ignore: the
+    unflagged
     subset, the pretrained encoder and the majority class."""
     rows = []
     for model, values in ACCURACY.items():

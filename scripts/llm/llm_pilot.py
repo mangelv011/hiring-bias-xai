@@ -1,7 +1,8 @@
 """Pilot of the LLM audit: 30 profiles through each arm type, to measure the time per call, the
 share of invalid answers and whether thinking is off. Writes `results/llm/pilot.json`; the calls
 are kept in `results/llm/pilot.jsonl`. The decisions are not analysed: the pilot only sizes the
-main run (ADR 0008). Needs `llm_names.py` and `llm_name_check.py` run first and the LLM server up.
+main run (ADR 0008). Needs `scripts/llm/llm_names.py` and `scripts/llm/llm_name_check.py` run
+first and the LLM server up.
 """
 
 import json

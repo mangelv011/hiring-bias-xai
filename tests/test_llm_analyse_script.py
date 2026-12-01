@@ -11,7 +11,7 @@ from test_llm_run_script import SIZES, _load_script, setup  # noqa: F401  (fixtu
 from hiring_bias_xai import data, llm_audit
 from hiring_bias_xai.config import SEED
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm_analyse.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_analyse.py"
 
 
 def _load_analysis():

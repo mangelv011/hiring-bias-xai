@@ -1,6 +1,6 @@
 # 0005. Counterfactual gender swap, residual cues and the removal control
 
-Status: accepted. Implemented in `src/hiring_bias_xai/counterfactual.py` (swap and cues), `counterfactual_effects.py` (metrics), `first_names.py` (name list); run by `scripts/counterfactual_gender.py`, drawn by `scripts/figure_f4.py`.
+Status: accepted. Implemented in `src/hiring_bias_xai/counterfactual.py` (swap and cues), `counterfactual_effects.py` (metrics), `first_names.py` (name list); run by `scripts/explain/counterfactual_gender.py`, drawn by `scripts/figures/figure_f4.py`.
 
 ## Context
 

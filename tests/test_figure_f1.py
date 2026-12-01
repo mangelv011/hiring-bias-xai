@@ -12,7 +12,8 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f1.py"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "figures" / "figure_f1.py"
 
 # Eight occupations near the line gap = 1.2 * share - 0.6 (each off it by a little), each with an
 # asymmetric bootstrap interval [gap - 0.03, gap + 0.07]. The Pearson r and its Fisher interval
@@ -350,7 +351,7 @@ def test_the_committed_f1_has_clear_labels():
     spec = importlib.util.spec_from_file_location("figure_f1", SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    fig = module.build(SCRIPT.parents[1] / "results")
+    fig = module.build(ROOT / "results")
     try:
         _assert_labels_are_clear(fig)
         _assert_labels_are_clear(fig)
@@ -362,7 +363,7 @@ def test_the_direction_notes_cover_no_dot_of_the_committed_f1():
     spec = importlib.util.spec_from_file_location("figure_f1", SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    fig = module.build(SCRIPT.parents[1] / "results")
+    fig = module.build(ROOT / "results")
     try:
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()

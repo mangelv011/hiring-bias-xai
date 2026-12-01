@@ -15,7 +15,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f3.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f3.py"
 
 
 def _load_script():
@@ -271,7 +271,7 @@ def test_nothing_is_drawn_outside_the_figure(figure):
 
 @pytest.fixture
 def results_dir(tmp_path):
-    """A results directory as `scripts/gap_decomposition.py` leaves it: the main model's
+    """A results directory as `scripts/explain/gap_decomposition.py` leaves it: the main model's
     summaries for six occupations, and rows for the baseline model that the figure must ignore."""
     showcase = {
         "male_dominated": [{"occupation": o} for o in ("surgeon", "composer", "engineer")],

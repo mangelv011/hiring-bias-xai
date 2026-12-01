@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import spearmanr
 
 from hiring_bias_xai import attribution, data, results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
+from hiring_bias_xai.explanation_checks import spearman_correlation
 from hiring_bias_xai.models import BaselineModel
 
 BIOS = 50
@@ -35,12 +35,6 @@ def _load_baseline():
     return BaselineModel.load()
 
 
-def _spearman(one: np.ndarray, other: np.ndarray) -> float:
-    if len(one) < 2 or np.ptp(one) == 0 or np.ptp(other) == 0:
-        return float("nan")
-    return float(spearmanr(one, other).statistic)
-
-
 def agreement(one: np.ndarray, other: np.ndarray, top: int, shown: int) -> dict:
     """Agreement of two seeds' values for one bio; NaN where a correlation is undefined."""
     largest = np.argsort(-(np.abs(one) + np.abs(other)), kind="stable")
@@ -49,9 +43,9 @@ def agreement(one: np.ndarray, other: np.ndarray, top: int, shown: int) -> dict:
     shown_one = set(np.argsort(-np.abs(one), kind="stable")[:shown])
     shown_other = set(np.argsort(-np.abs(other), kind="stable")[:shown])
     return {
-        "spearman_all": _spearman(one, other),
-        "spearman_top": _spearman(one[in_top], other[in_top]),
-        "spearman_rest": _spearman(one[~in_top], other[~in_top]),
+        "spearman_all": spearman_correlation(one, other),
+        "spearman_top": spearman_correlation(one[in_top], other[in_top]),
+        "spearman_rest": spearman_correlation(one[~in_top], other[~in_top]),
         "top_overlap": len(shown_one & shown_other) / min(shown, len(one)),
     }
 

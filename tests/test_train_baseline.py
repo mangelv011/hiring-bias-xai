@@ -9,7 +9,7 @@ from joblib import Parallel
 from hiring_bias_xai import data
 from hiring_bias_xai.models import BaselineModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train_baseline.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train" / "train_baseline.py"
 
 # Two easy occupations: every nurse bio says "ward patient" and every surgeon bio "scalpel
 # theatre", so any hyperparameters give a perfect dev score.

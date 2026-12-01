@@ -21,7 +21,7 @@ def code(source):
         "See ADR 0003 for the design.",
         "Weight randomization (Adebayo et al., 2018) was not run.",
         "Hooker et al. (2019) needs retraining.",
-        "The script `scripts/figure_f3.py` writes `results/f3_panels.json`.",
+        "The script `scripts/figures/figure_f3.py` writes `results/f3_panels.json`.",
         "The macro-F1 averages over jobs.",
         "Macro-F1 heads the column.",
         "Shapley (1953) defined the values.",

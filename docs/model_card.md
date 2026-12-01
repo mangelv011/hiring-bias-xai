@@ -1,6 +1,6 @@
 # Model card
 
-Follows the sections of Mitchell et al., "Model Cards for Model Reporting" (2019). It covers the three screeners I trained and the LLM I audited. Terms follow the [glossary](../GLOSSARY.md). Every number comes from a file in [`results/`](../results/), and `scripts/check_docs.py` compares them on every pull request.
+Follows the sections of Mitchell et al., "Model Cards for Model Reporting" (2019). It covers the three screeners I trained and the LLM I audited. Terms follow the [glossary](../GLOSSARY.md). Every number comes from a file in [`results/`](../results/), and `scripts/checks/check_docs.py` compares them on every pull request.
 
 **The setting.** A recruiter searches for a job, say surgeon. A model reads each candidate's short professional bio and decides which of 28 jobs it describes. The bios it labels "surgeon" go on to the recruiter; the rest are set aside. A candidate is qualified for a search when the bio belongs to someone who really does that job.
 

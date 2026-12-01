@@ -8,7 +8,7 @@ import pytest
 
 from hiring_bias_xai import data, fairness
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "gap_statistics.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "gap_statistics.py"
 OCCUPATIONS = ["a", "b", "c", "d"]
 
 

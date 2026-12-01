@@ -1,9 +1,11 @@
 """Draw the bios for the hand check of the gender swap and print their changed sentences.
 
-`python scripts/counterfactual_hand_check.py` draws 50 bios at random (`config.SEED`) among those
+`python scripts/explain/counterfactual_hand_check.py` draws 50 bios at random (`config.SEED`)
+among those
 of the showcase subset that the swap changes, and prints, for each, only the sentences that
 differ, before and after. The verdicts go by hand into `results/counterfactual_hand_check.csv`
-(columns id, coherent yes/no, reason for every no); `scripts/counterfactual_gender.py` reads it.
+(columns id, coherent yes/no, reason for every no); `scripts/explain/counterfactual_gender.py`
+reads it.
 """
 
 import re

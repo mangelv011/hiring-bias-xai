@@ -134,7 +134,7 @@ def showcase_subset(test: pd.DataFrame, occupations: Sequence[str]) -> pd.DataFr
 
 
 def load_showcase_subset(ids_file: Path) -> pd.DataFrame:
-    """The test bios listed in `ids_file` (the file `prepare_data.py` writes), in file order."""
+    """Read the test bios in the order listed by `scripts/data/prepare_data.py` in `ids_file`."""
     ids = pd.read_csv(ids_file)["id"]
     test = load_split("test").set_index("id", drop=False)
     missing = ids[~ids.isin(test.index)]

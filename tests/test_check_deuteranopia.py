@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_deuteranopia.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "checks" / "check_deuteranopia.py"
 
 
 def test_the_script_writes_the_deuteranope_view_of_a_png(tmp_path):

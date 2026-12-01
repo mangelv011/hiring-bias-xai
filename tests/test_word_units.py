@@ -7,7 +7,7 @@ import pytest
 
 from hiring_bias_xai import data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "word_units.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "word_units.py"
 
 
 def _load_script():

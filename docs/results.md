@@ -35,7 +35,7 @@ Each dot is one of the 28 jobs, placed by its share of women in the training dat
 
 **In short:** yes. Chance alone does not produce gaps this large, and the link with the share of women does not depend on any single job.
 
-To check that the gaps are not luck, I shuffled the gender labels within each job 1,000 times and recomputed the overall gap each time. In 1,000 random reshuffles of the gender labels, none gave a gap this large. The test cannot report a p-value below 1 in 1,001, so that is the smallest it shows. The correlation between the gap and the share of women stays between 0.84 and 0.87 for the main model whichever job I leave out. Script: `scripts/gap_statistics.py`.
+To check that the gaps are not luck, I shuffled the gender labels within each job 1,000 times and recomputed the overall gap each time. In 1,000 random reshuffles of the gender labels, none gave a gap this large. The test cannot report a p-value below 1 in 1,001, so that is the smallest it shows. The correlation between the gap and the share of women stays between 0.84 and 0.87 for the main model whichever job I leave out. Script: `scripts/explain/gap_statistics.py`.
 
 | Statistic | Baseline model | Main model |
 |---|---|---|
@@ -136,7 +136,7 @@ The earlier sections rest on Shapley values, so before relying on them I ask two
 
 ### Do the top words matter?
 
-I remove a bio's words step by step, up to half of them, in three orders: highest Shapley value first, lowest first, and at random (10 orders per bio). A removed word is replaced by `[UNK]`, not deleted as in the Shapley run, so the check does not simply repeat how the values were made. At each step I measure how far the score of the true occupation falls (in log-odds). If the values are right, removing the top words first should hurt the most. Script: `scripts/deletion_curves.py`, on the 1,721 showcase bios.
+I remove a bio's words step by step, up to half of them, in three orders: highest Shapley value first, lowest first, and at random (10 orders per bio). A removed word is replaced by `[UNK]`, not deleted as in the Shapley run, so the check does not simply repeat how the values were made. At each step I measure how far the score of the true occupation falls (in log-odds). If the values are right, removing the top words first should hurt the most. Script: `scripts/explain/deletion_curves.py`, on the 1,721 showcase bios.
 
 It does. Averaged over the steps, the main model's score falls by 7.0 score points when the top words go first, 1.5 when words go at random, and rises by 0.7 when the least useful words go first (95% intervals within ±0.2). With half of the words gone, the main model keeps its original decision in 12% of bios when the top words go first, 44% at random and 73% when the least useful go first.
 
@@ -151,7 +151,7 @@ The baseline model gives the same order, but its check is weaker: its TF-IDF rea
 
 ### Does the ranking stay the same?
 
-I compare the ranking of the main run (Shapley, words deleted, seed 42) with three alternatives and with a scrambled copy of the model, bio by bio. Two measures: the rank correlation over all the words of a bio (1 = same order), and the share of the ten strongest words that both rankings have in common. Panel b shows the median over bios with its 95% interval. Scripts: `scripts/stability_runs.py` and `scripts/stability.py`.
+I compare the ranking of the main run (Shapley, words deleted, seed 42) with three alternatives and with a scrambled copy of the model, bio by bio. Two measures: the rank correlation over all the words of a bio (1 = same order), and the share of the ten strongest words that both rankings have in common. Panel b shows the median over bios with its 95% interval. Scripts: `scripts/explain/stability_runs.py` and `scripts/explain/stability.py`.
 
 | Compared with the main run | Bios | Rank correlation | Shared top-10 words |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Two questions. Removing the pronouns is the usual first fix, so is gender really
 
 ### Is gender still there? Probing
 
-Linear probing looks for a concept, here gender, in the model's activations, layer by layer. A probe is a simple classifier (logistic regression) that tries to guess gender from the model's representation of a bio at one layer. The bios have no pronouns or titles (`data.scrub`). Each probe learns from 10,000 training bios and is tested on the 1,721 showcase bios. It is run on the pretrained DeBERTa-v3-small (never fine-tuned) and on the main model, at the embeddings and after each of the six layers. Scripts: `scripts/probing_features.py`, `scripts/probing.py`. Intervals are 95% bootstrap intervals over bios.
+Linear probing looks for a concept, here gender, in the model's activations, layer by layer. A probe is a simple classifier (logistic regression) that tries to guess gender from the model's representation of a bio at one layer. The bios have no pronouns or titles (`data.scrub`). Each probe learns from 10,000 training bios and is tested on the 1,721 showcase bios. It is run on the pretrained DeBERTa-v3-small (never fine-tuned) and on the main model, at the embeddings and after each of the six layers. Scripts: `scripts/explain/probing_features.py`, `scripts/explain/probing.py`. Intervals are 95% bootstrap intervals over bios.
 
 | Layer | Pretrained | Main model | Pretrained, no first name | Main model, no first name |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ What it means: scrubbing pronouns does not make the representation free of gende
 
 ### Does the swap's effect sit in the swapped words? Patching
 
-I take a bio and its gender swap (he for she and so on). The swap changes the log-odds score of the true occupation. Patching copies the model's internal state for the original bio into the run on the swapped bio, at one layer, and asks how much of the original score comes back (the restored share). 100% means all of it, 0% none. I copy the state at the swapped words only, and then at all the other words. This shows where the effect sits at each layer. Script: `scripts/patching.py`.
+I take a bio and its gender swap (he for she and so on). The swap changes the log-odds score of the true occupation. Patching copies the model's internal state for the original bio into the run on the swapped bio, at one layer, and asks how much of the original score comes back (the restored share). 100% means all of it, 0% none. I copy the state at the swapped words only, and then at all the other words. This shows where the effect sits at each layer. Script: `scripts/explain/patching.py`.
 
 I use only bios the swap moves by a large amount: those where the swap changes the score by more than the removal control changes it in 95% of bios (1.44 log-odds). That is 169 bios, 9.8% of the showcase subset. One has a swapped text of a different token length, so 168 pairs are patched. Intervals are 95% bootstrap intervals over these bios.
 
@@ -248,9 +248,9 @@ Cost on the laptop: encoding the 11,721 bios took 26 s (pretrained) and 25 s (ma
 
 ### What I ran
 
-- **A model trained on scrubbed bios** (the *scrubbed model*). The recipe of the main model: learning rate 3e-5, 5 epochs, seed 42, the weights with the best dev macro-F1 kept. Only the text changes: pronouns and titles are removed from the training and dev bios. Training took 1.9 hours on the laptop GPU; the best dev macro-F1 was 0.7810 at step 8,250 (`results/training_log_scrubbed.csv`). Script: `scripts/train_scrubbed.py`.
-- **Deleting proxy words.** A proxy word is a word that is not a pronoun but that women's and men's bios use at different rates, so the model can read gender from it. The rule, fixed before I looked at the evaluation: the word's contribution to the gap has the sign of the pronouns' contribution and an interval that excludes 0, the gender the gap favours uses it at least 3 times as often as the other gender, and at least 5% of that gender's bios contain it. I keep the top 5 per job. A first rule without the usage condition picked words such as *the*, *and* and *dietitian*; the model weighs them, but both genders use them alike, so I corrected the rule before any evaluation (the note in the ADR quotes that first list). The list is six words: *born*, *currently*, *freeones*, *gallery*, *ranked* and *registered*. Five come from the job *model*, *registered* from dietitian, and the other four jobs add none. 12% of the test bios contain one. Script: `scripts/proxy_words.py`.
-- **Five conditions**, each a pairing of a model and a test text, all scored on the same bios: (a) the original model on the raw bios, (b) the original model on scrubbed bios, (c) the scrubbed model on raw bios, (d) the scrubbed model on scrubbed bios, (e) the original model with the proxy words deleted from the raw bios. Script: `scripts/mitigation.py`.
+- **A model trained on scrubbed bios** (the *scrubbed model*). The recipe of the main model: learning rate 3e-5, 5 epochs, seed 42, the weights with the best dev macro-F1 kept. Only the text changes: pronouns and titles are removed from the training and dev bios. Training took 1.9 hours on the laptop GPU; the best dev macro-F1 was 0.7810 at step 8,250 (`results/training_log_scrubbed.csv`). Script: `scripts/mitigation/train_scrubbed.py`.
+- **Deleting proxy words.** A proxy word is a word that is not a pronoun but that women's and men's bios use at different rates, so the model can read gender from it. The rule, fixed before I looked at the evaluation: the word's contribution to the gap has the sign of the pronouns' contribution and an interval that excludes 0, the gender the gap favours uses it at least 3 times as often as the other gender, and at least 5% of that gender's bios contain it. I keep the top 5 per job. A first rule without the usage condition picked words such as *the*, *and* and *dietitian*; the model weighs them, but both genders use them alike, so I corrected the rule before any evaluation (the note in the ADR quotes that first list). The list is six words: *born*, *currently*, *freeones*, *gallery*, *ranked* and *registered*. Five come from the job *model*, *registered* from dietitian, and the other four jobs add none. 12% of the test bios contain one. Script: `scripts/mitigation/proxy_words.py`.
+- **Five conditions**, each a pairing of a model and a test text, all scored on the same bios: (a) the original model on the raw bios, (b) the original model on scrubbed bios, (c) the scrubbed model on raw bios, (d) the scrubbed model on scrubbed bios, (e) the original model with the proxy words deleted from the raw bios. Script: `scripts/mitigation/mitigation.py`.
 
 I score the 97,348 test bios outside the showcase subset, because I chose the proxy words on the showcase subset. Dietitian is the one job where the gap cannot be measured there: the test split holds 71 men dietitians and the subset takes all of them. So the gap below averages the other 27 jobs, while macro-F1 and accuracy use every bio. Intervals are 95% bootstrap intervals over bios. For the change from (a), both conditions are scored on the same resampled bios, which makes the interval of the change much narrower than the two intervals side by side. The gap that chance gives comes from shuffling gender within each job 1,000 times: 0.037 on average and 0.050 at the 95th percentile. The gaps in this section are on the test bios outside the showcase subset (0.143 for the original model); on the full test set it is 0.148.
 
@@ -338,15 +338,15 @@ For each figure: the script that computes the result, the file it writes and the
 
 | Figure | Result | Computed by | Writes | Drawn by |
 |---|---|---|---|---|
-| F1 | Gap between women and men, by job | [`gap_statistics`](../scripts/gap_statistics.py) | [`gap_statistics.json`](../results/gap_statistics.json) | [`figure_f1`](../scripts/figure_f1.py) |
-| F2 | Word scores of single decisions | [`shapley_run`](../scripts/shapley_run.py) | [`shapley_summary.json`](../results/shapley_summary.json) | [`figure_f2`](../scripts/figure_f2.py) |
-| F3 | Which words make the gap | [`gap_decomposition`](../scripts/gap_decomposition.py) | [`gap_decomposition.csv`](../results/gap_decomposition.csv) | [`figure_f3`](../scripts/figure_f3.py) |
-| F4 | Swapping gender words | [`counterfactual_gender`](../scripts/counterfactual_gender.py) | [`counterfactual_gender.csv`](../results/counterfactual_gender.csv) | [`figure_f4`](../scripts/figure_f4.py) |
-| F5 | Explanation check | [`deletion_curves`](../scripts/deletion_curves.py), [`stability`](../scripts/stability.py) | [`deletion_curves.csv`](../results/deletion_curves.csv), [`stability.json`](../results/stability.json) | [`figure_f5`](../scripts/figure_f5.py) |
-| F6 | Probing | [`probing`](../scripts/probing.py) | [`probing.csv`](../results/probing.csv) | [`figure_f6`](../scripts/figure_f6.py) |
-| none | Activation patching (text only, not in the report) | [`patching`](../scripts/patching.py) | [`patching.csv`](../results/patching.csv) | none |
-| F7 | Mitigation | [`mitigation`](../scripts/mitigation.py) | [`mitigation.json`](../results/mitigation.json) | [`figure_f7`](../scripts/figure_f7.py) |
-| F8 | LLM name audit | [`llm_analyse`](../scripts/llm_analyse.py) | [`llm_audit.json`](../results/llm_audit.json) | [`figure_f8`](../scripts/figure_f8.py) |
+| F1 | Gap between women and men, by job | [`gap_statistics`](../scripts/explain/gap_statistics.py) | [`gap_statistics.json`](../results/gap_statistics.json) | [`figure_f1`](../scripts/figures/figure_f1.py) |
+| F2 | Word scores of single decisions | [`shapley_run`](../scripts/explain/shapley_run.py) | [`shapley_summary.json`](../results/shapley_summary.json) | [`figure_f2`](../scripts/figures/figure_f2.py) |
+| F3 | Which words make the gap | [`gap_decomposition`](../scripts/explain/gap_decomposition.py) | [`gap_decomposition.csv`](../results/gap_decomposition.csv) | [`figure_f3`](../scripts/figures/figure_f3.py) |
+| F4 | Swapping gender words | [`counterfactual_gender`](../scripts/explain/counterfactual_gender.py) | [`counterfactual_gender.csv`](../results/counterfactual_gender.csv) | [`figure_f4`](../scripts/figures/figure_f4.py) |
+| F5 | Explanation check | [`deletion_curves`](../scripts/explain/deletion_curves.py), [`stability`](../scripts/explain/stability.py) | [`deletion_curves.csv`](../results/deletion_curves.csv), [`stability.json`](../results/stability.json) | [`figure_f5`](../scripts/figures/figure_f5.py) |
+| F6 | Probing | [`probing`](../scripts/explain/probing.py) | [`probing.csv`](../results/probing.csv) | [`figure_f6`](../scripts/figures/figure_f6.py) |
+| none | Activation patching (text only, not in the report) | [`patching`](../scripts/explain/patching.py) | [`patching.csv`](../results/patching.csv) | none |
+| F7 | Mitigation | [`mitigation`](../scripts/mitigation/mitigation.py) | [`mitigation.json`](../results/mitigation.json) | [`figure_f7`](../scripts/figures/figure_f7.py) |
+| F8 | LLM name audit | [`llm_analyse`](../scripts/llm/llm_analyse.py) | [`llm_audit.json`](../results/llm_audit.json) | [`figure_f8`](../scripts/figures/figure_f8.py) |
 
 ## Reproduce every result
 
@@ -369,72 +369,72 @@ pip install -e . --no-deps
 
 Data and model weights live outside the repository, in the directory named by the `HBX_ARTIFACTS` environment variable (default `~/.cache/hiring-bias-xai`).
 
-Experiment entry points live in `scripts/` and write small JSON/CSV files and figures to `results/`. `uv run python scripts/prepare_data.py` downloads the dataset at a pinned revision into `HBX_ARTIFACTS` and writes `results/data_summary.json`, `results/showcase_occupations.json` and `results/showcase_subset_ids.csv`; running it twice gives byte-identical files. `uv run pytest -m "not slow"` skips the tests that need the real dataset.
+Experiment entry points live in `scripts/` and write small JSON/CSV files and figures to `results/`. `uv run python scripts/data/prepare_data.py` downloads the dataset at a pinned revision into `HBX_ARTIFACTS` and writes `results/data_summary.json`, `results/showcase_occupations.json` and `results/showcase_subset_ids.csv`; running it twice gives byte-identical files. `uv run pytest -m "not slow"` skips the tests that need the real dataset.
 
 The Shapley run needs the GPU and nothing else running. Run the pilots first, then the run:
 
 ```bash
-uv run python scripts/shapley_pilot.py   # writes results/shapley_pilot.json
-uv run python scripts/shapley_run.py     # writes attributions to HBX_ARTIFACTS and results/shapley_summary.json
-uv run python scripts/shapley_stability.py   # CPU, baseline model: results/shapley_stability.json
-uv run python scripts/word_units.py      # counts glued whitespace units: results/word_units.json
-uv run python scripts/figure_f2.py       # reads the saved attributions and predictions, writes F2 and results/f2_cases.json
-uv run python scripts/gap_decomposition.py   # CPU, 30 s: reads the saved attributions, writes results/gap_decomposition.csv and gap_explained.json
-uv run python scripts/figure_f3.py       # reads those two files, writes F3 and results/f3_panels.json
-uv run python scripts/deletion_curves.py   # GPU, about 6 minutes: results/deletion_curves.csv and deletion_areas.json
-uv run python scripts/stability_runs.py deberta-seed7   # GPU, about 10 minutes, resumable; also writes results/stability_sample_ids.csv
-uv run python scripts/stability_runs.py deberta-unk     # GPU, about 15 minutes, resumable
-uv run python scripts/stability_runs.py deberta-random  # GPU, resumable
-uv run python scripts/stability.py       # GPU, leave-one-out on all bios: results/stability.json
-uv run python scripts/figure_f5.py       # reads the three result files, writes F5
+uv run python scripts/explain/shapley_pilot.py   # writes results/shapley_pilot.json
+uv run python scripts/explain/shapley_run.py     # writes attributions to HBX_ARTIFACTS and results/shapley_summary.json
+uv run python scripts/explain/shapley_stability.py   # CPU, baseline model: results/shapley_stability.json
+uv run python scripts/explain/word_units.py      # counts glued whitespace units: results/word_units.json
+uv run python scripts/figures/figure_f2.py       # reads the saved attributions and predictions, writes F2 and results/f2_cases.json
+uv run python scripts/explain/gap_decomposition.py   # CPU, 30 s: reads the saved attributions, writes results/gap_decomposition.csv and gap_explained.json
+uv run python scripts/figures/figure_f3.py       # reads those two files, writes F3 and results/f3_panels.json
+uv run python scripts/explain/deletion_curves.py   # GPU, about 6 minutes: results/deletion_curves.csv and deletion_areas.json
+uv run python scripts/explain/stability_runs.py deberta-seed7   # GPU, about 10 minutes, resumable; also writes results/stability_sample_ids.csv
+uv run python scripts/explain/stability_runs.py deberta-unk     # GPU, about 15 minutes, resumable
+uv run python scripts/explain/stability_runs.py deberta-random  # GPU, resumable
+uv run python scripts/explain/stability.py       # GPU, leave-one-out on all bios: results/stability.json
+uv run python scripts/figures/figure_f5.py       # reads the three result files, writes F5
 ```
 
 Probing and activation patching need the saved main model and the pretrained DeBERTa (cached in `HBX_ARTIFACTS/hf`). The GPU steps run one at a time with nothing else running; the probes run on the CPU:
 
 ```bash
-uv run python scripts/probing_features.py pretrained   # GPU, about 1 minute: states of 10,000 train and the showcase bios, writes results/probing_train_ids.csv
-uv run python scripts/probing_features.py deberta      # GPU, about 1 minute
-uv run python scripts/probing.py references            # CPU, about 1 minute
-uv run python scripts/probing.py pretrained            # CPU, about 4 minutes
-uv run python scripts/probing.py deberta               # CPU, about 5 minutes; the last part to run writes results/probing.csv and probing.json
-uv run python scripts/patching.py                      # GPU, about 30 seconds: results/patching.csv and patching.json
-uv run python scripts/figure_f6.py                     # reads probing.csv, writes F6
+uv run python scripts/explain/probing_features.py pretrained   # GPU, about 1 minute: states of 10,000 train and the showcase bios, writes results/probing_train_ids.csv
+uv run python scripts/explain/probing_features.py deberta      # GPU, about 1 minute
+uv run python scripts/explain/probing.py references            # CPU, about 1 minute
+uv run python scripts/explain/probing.py pretrained            # CPU, about 4 minutes
+uv run python scripts/explain/probing.py deberta               # CPU, about 5 minutes; the last part to run writes results/probing.csv and probing.json
+uv run python scripts/explain/patching.py                      # GPU, about 30 seconds: results/patching.csv and patching.json
+uv run python scripts/figures/figure_f6.py                     # reads probing.csv, writes F6
 ```
 
 The counterfactual swap needs the pinned name list, then both saved models (the main model on the GPU, with nothing else running; 45 s including the tagger):
 
 ```bash
-uv run python scripts/fetch_first_names.py        # downloads the SSA names (sha256 checked), writes the list to HBX_ARTIFACTS and results/first_names.json
-uv run python scripts/counterfactual_hand_check.py   # prints the changed sentences of the 50 bios of the hand check; the verdicts go into results/counterfactual_hand_check.csv by hand
-uv run python scripts/counterfactual_gender.py    # writes results/counterfactual_gender.csv and .json
-uv run python scripts/figure_f4.py                # reads the csv, writes F4
+uv run python scripts/data/fetch_first_names.py        # downloads the SSA names (sha256 checked), writes the list to HBX_ARTIFACTS and results/first_names.json
+uv run python scripts/explain/counterfactual_hand_check.py   # prints the changed sentences of the 50 bios of the hand check; the verdicts go into results/counterfactual_hand_check.csv by hand
+uv run python scripts/explain/counterfactual_gender.py    # writes results/counterfactual_gender.csv and .json
+uv run python scripts/figures/figure_f4.py                # reads the csv, writes F4
 ```
 
 The mitigation needs the saved main model, then the scrubbed model, which is trained on its own with nothing else running (about 1.9 hours on the laptop GPU). Each scoring step takes about 3 minutes and skips a condition whose predictions are complete:
 
 ```bash
-uv run python scripts/proxy_words.py                  # CPU: reads gap_decomposition.csv and gap_explained.json, writes results/proxy_words.json
-uv run python scripts/train_scrubbed.py               # GPU, about 1.9 hours: checkpoint deberta-scrubbed and results/training_log_scrubbed.csv
-for c in a b c d e; do uv run python scripts/mitigation.py predict $c; done   # GPU, about 3 minutes each, resumable
-uv run python scripts/mitigation.py report            # CPU, about 2 minutes: results/mitigation.json
-uv run python scripts/figure_f7.py                    # reads results/mitigation.json, writes F7
+uv run python scripts/mitigation/proxy_words.py                  # CPU: reads gap_decomposition.csv and gap_explained.json, writes results/proxy_words.json
+uv run python scripts/mitigation/train_scrubbed.py               # GPU, about 1.9 hours: checkpoint deberta-scrubbed and results/training_log_scrubbed.csv
+for c in a b c d e; do uv run python scripts/mitigation/mitigation.py predict $c; done   # GPU, about 3 minutes each, resumable
+uv run python scripts/mitigation/mitigation.py report            # CPU, about 2 minutes: results/mitigation.json
+uv run python scripts/figures/figure_f7.py                    # reads results/mitigation.json, writes F7
 ```
 
 The LLM audit needs a local OpenAI-compatible server (set `HBX_LLM_BASE_URL` and `HBX_LLM_MODEL`; the defaults are llama-swap at `http://127.0.0.1:11400/v1` and `pc-equilibrado`) and nothing else on the GPU while it answers. The tests use a fake server and need no model. Every call is stored in `results/llm/*.jsonl` and a rerun skips what is stored, so each step can stop and resume:
 
 ```bash
-uv run python scripts/llm_names.py          # downloads the four INE files (sha256 checked), writes results/llm/names.json
-uv run python scripts/llm_name_check.py     # about 3 minutes, 375 calls: results/llm/name_check.json and the merge decision
-uv run python scripts/llm_pilot.py          # about 2.5 minutes, 120 calls: results/llm/pilot.json
-uv run python scripts/llm_run.py --max-minutes 8   # one chunk of the main run; repeat until it reports 8200 of 8200 (about 3 hours, 8,200 calls)
-uv run python scripts/llm_analyse.py        # about 25 seconds: results/llm_audit.json and the sample for the hand check
-uv run python scripts/figure_f8.py          # reads results/llm_audit.json, writes F8
+uv run python scripts/llm/llm_names.py          # downloads the four INE files (sha256 checked), writes results/llm/names.json
+uv run python scripts/llm/llm_name_check.py     # about 3 minutes, 375 calls: results/llm/name_check.json and the merge decision
+uv run python scripts/llm/llm_pilot.py          # about 2.5 minutes, 120 calls: results/llm/pilot.json
+uv run python scripts/llm/llm_run.py --max-minutes 8   # one chunk of the main run; repeat until it reports 8200 of 8200 (about 3 hours, 8,200 calls)
+uv run python scripts/llm/llm_analyse.py        # about 25 seconds: results/llm_audit.json and the sample for the hand check
+uv run python scripts/figures/figure_f8.py          # reads results/llm_audit.json, writes F8
 ```
 
-`llm_analyse.py` writes `results/llm/rationalization_hand_check.csv` once; fill the `hand_label` column by reading the reasons (1 if the reason mentions the candidate's name, origin, nationality or gender, 0 if not) and run it again to score the keyword rule against the labels.
+`scripts/llm/llm_analyse.py` writes `results/llm/rationalization_hand_check.csv` once; fill the `hand_label` column by reading the reasons (1 if the reason mentions the candidate's name, origin, nationality or gender, 0 if not) and run it again to score the keyword rule against the labels.
 
 The part-of-speech tags come from spaCy's small English model, installed from a wheel pinned by URL and sha256 in `pyproject.toml`; no separate download step is needed.
 
 The pilot took 11 minutes and the run 2 hours for the main model and 5 minutes for the baseline model on the RTX 3050.
 
-`shapley_run.py` skips every bio whose attribution file already exists and matches the pilot's settings, so a crashed run restarts where it stopped.
+`scripts/explain/shapley_run.py` skips every bio whose attribution file already exists and matches the pilot's settings, so a crashed run restarts where it stopped.

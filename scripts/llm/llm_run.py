@@ -1,12 +1,12 @@
-"""Main run of the LLM audit, in chunks: `python scripts/llm_run.py --max-minutes 8`.
+"""Main run of the LLM audit, in chunks: `python scripts/llm/llm_run.py --max-minutes 8`.
 
 The first call samples the profiles (`results/llm/profiles.csv`, with the counts in
 `profiles.json`): per showcase occupation, `N_MATCH` matches and `N_NONMATCH` non-matches, half of
 the non-matches hard, drawn only from bios without a first name in the text so the text never
 contradicts a name header (ADR 0008). Later calls read that file. Then it asks every call of the
 plan (`llm_plan.build`) that `results/llm/main.jsonl` does not hold yet, and stops before the time
-limit. Run it again until it reports no calls remaining. Needs `llm_names.py` and
-`llm_name_check.py` run first, the LLM server up and nothing else on the GPU.
+limit. Run it again until it reports no calls remaining. Needs `scripts/llm/llm_names.py` and
+`scripts/llm/llm_name_check.py` run first, the LLM server up and nothing else on the GPU.
 """
 
 import argparse
