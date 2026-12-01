@@ -1,6 +1,6 @@
 # 0006. Probing for gender and activation patching
 
-Status: accepted. Implemented in `src/hiring_bias_xai/probing.py` and `patching.py` (statistics), `models.py` (`DebertaModel.batches`, `representations`, `states`, `patched_logits`); run by `scripts/explain/probing_features.py`, `scripts/explain/probing.py` and `scripts/explain/patching.py`; drawn by `scripts/figures/figure_f6.py`.
+Status: accepted. Implemented in `src/hiring_bias_xai/explain/probing.py` and `src/hiring_bias_xai/explain/patching.py` (statistics), `src/hiring_bias_xai/train/models.py` (`DebertaModel.batches`, `representations`, `states`, `patched_logits`); run by `scripts/explain/probing_features.py`, `scripts/explain/probing.py` and `scripts/explain/patching.py`; drawn by `scripts/figures/figure_f6.py`.
 
 ## Context
 
@@ -12,7 +12,7 @@ Two questions about the inside of the main model. Is gender still readable from 
 
 **Representations.** For each bio, the state after the embeddings and after each of the six transformer layers (seven vectors of 768), each averaged over the non-padding tokens, [CLS] and [SEP] included. The mean is used for both encoders because the [CLS] state of the pretrained model was never trained to summarise anything. Features are stored as float16 in `HBX_ARTIFACTS`; the forward pass runs in bfloat16 on the GPU, like every other score in the project.
 
-**Text.** `data.scrub`: gendered pronouns and titles removed, as in the removal control of ADR 0005. The probe is fitted on 10,000 scrubbed train bios, a sample of the 60,000-bio training subsample stratified by occupation and gender in proportion to the group sizes (`data.stratified_sample`, seed 42; ids in `results/probing_train_ids.csv`). It is scored on the scrubbed showcase subset (1,721 bios). Two encoders: `microsoft/deberta-v3-small` at the pinned revision with no fine-tuning (same tokenizer and maximum length of 256), and the main model.
+**Text.** `data.bios.scrub`: gendered pronouns and titles removed, as in the removal control of ADR 0005. The probe is fitted on 10,000 scrubbed train bios, a sample of the 60,000-bio training subsample stratified by occupation and gender in proportion to the group sizes (`data.bios.stratified_sample`, seed 42; ids in `results/probing_train_ids.csv`). It is scored on the scrubbed showcase subset (1,721 bios). Two encoders: `microsoft/deberta-v3-small` at the pinned revision with no fine-tuning (same tokenizer and maximum length of 256), and the main model.
 
 **Probe.** Logistic regression on standardised features. The regularisation C comes from the grid 1e-4, 1e-3, 1e-2, 1e-1, 1 by 5-fold cross-validated accuracy on the training bios; the scaler is fitted inside each fold, and a tie goes to the smaller C. A linear probe keeps the claim modest: what a linear map reads is information a later layer can read too, and a flexible probe can learn the task itself (Hewitt and Liang 2019).
 

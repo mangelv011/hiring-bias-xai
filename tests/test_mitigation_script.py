@@ -6,8 +6,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import config, data, fairness, gap_statistics, results
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai import config, results
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import fairness, gap_statistics
+from hiring_bias_xai.train.models import DebertaModel
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "mitigation.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]

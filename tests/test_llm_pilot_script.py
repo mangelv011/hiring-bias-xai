@@ -9,8 +9,10 @@ import pandas as pd
 import pytest
 from fakes import FakeLLMServer
 
-from hiring_bias_xai import data, llm_audit, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.llm import llm_audit
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_pilot.py"
 JOBS = ["dietitian", "nurse", "model", "surgeon", "software_engineer", "composer"]

@@ -64,7 +64,7 @@ Macro-F1 averages the quality over the 28 jobs, so small jobs count as much as l
 ## Repository layout
 
 ```text
-src/hiring_bias_xai/   library: data, models, fairness metrics, attribution, plotting
+src/hiring_bias_xai/   audit code by stage: data, train, explain, mitigation, llm
 report/                the report (main.pdf, LaTeX source and bibliography)
 prompts/               the job ads and the prompt of the LLM audit
 scripts/               one entry point per experiment; each writes to results/

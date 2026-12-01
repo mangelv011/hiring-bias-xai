@@ -7,7 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import counterfactual, data, first_names
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.explain import counterfactual
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "probing.py"
 N_TRAIN, N_TEST, N_LAYERS = 80, 40, 3

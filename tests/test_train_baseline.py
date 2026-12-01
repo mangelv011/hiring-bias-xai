@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 from joblib import Parallel
 
-from hiring_bias_xai import data
-from hiring_bias_xai.models import BaselineModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.models import BaselineModel
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train" / "train_baseline.py"
 

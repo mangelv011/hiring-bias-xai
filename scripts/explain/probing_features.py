@@ -18,9 +18,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from hiring_bias_xai import data
 from hiring_bias_xai.config import RESULTS_DIR, artifacts_dir
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.models import DebertaModel
 
 MODELS = ("pretrained", "deberta")
 N_TRAIN = 10_000

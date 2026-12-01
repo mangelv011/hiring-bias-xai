@@ -10,8 +10,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from hiring_bias_xai import proxy_words, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR
+from hiring_bias_xai.mitigation import proxy_words
 
 SCREENER = "deberta"
 COLUMNS = [

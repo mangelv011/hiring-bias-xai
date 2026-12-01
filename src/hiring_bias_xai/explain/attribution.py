@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 
 from hiring_bias_xai.config import artifacts_dir
-from hiring_bias_xai.models import Classifier, log_odds
+from hiring_bias_xai.train.models import Classifier, log_odds
 
 UNK = "[UNK]"
 REMOVALS = ("delete", "unk")

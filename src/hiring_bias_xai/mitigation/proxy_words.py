@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 TOP = 5
 RATIO = 3

@@ -6,8 +6,9 @@ import pandas as pd
 import pytest
 import torch
 
-from hiring_bias_xai import data, training
-from hiring_bias_xai.models import DebertaModel, _deberta_folder
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train import training
+from hiring_bias_xai.train.models import DebertaModel, _deberta_folder
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "train_scrubbed.py"
 MAIN_METRICS = Path(__file__).resolve().parents[1] / "results" / "metrics_deberta.json"

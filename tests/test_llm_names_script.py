@@ -4,7 +4,8 @@ from pathlib import Path
 
 from test_ine_names import _files
 
-from hiring_bias_xai import first_names, ine_names
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.llm import ine_names
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_names.py"
 

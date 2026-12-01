@@ -5,8 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from hiring_bias_xai import data, gap_statistics, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import gap_statistics
 
 N_BOOT = 1000
 N_PERM = 1000

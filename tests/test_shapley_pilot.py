@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from fakes import BagOfWords, Hashed
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_pilot.py"
 

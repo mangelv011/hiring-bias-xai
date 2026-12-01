@@ -8,16 +8,12 @@ import pandas as pd
 import pytest
 from fakes import FakeLLMServer
 
-from hiring_bias_xai import (
-    counterfactual,
-    data,
-    first_names,
-    llm_audit,
-    llm_plan,
-    llm_profiles,
-    results,
-)
+from hiring_bias_xai import results
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.explain import counterfactual
+from hiring_bias_xai.llm import llm_audit, llm_plan, llm_profiles
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_run.py"
 JOBS = ["dietitian", "nurse", "model", "surgeon", "software_engineer", "composer"]

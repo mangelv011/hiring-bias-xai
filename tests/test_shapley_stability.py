@@ -8,7 +8,8 @@ import pytest
 from fakes import BagOfWords, Hashed
 from scipy.stats import spearmanr
 
-from hiring_bias_xai import attribution, data
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_stability.py"
 
@@ -154,7 +155,7 @@ def test_medians_skip_undefined_bios_and_are_none_when_none_is_defined():
 
 
 def test_the_bios_are_a_seeded_random_sample_of_the_subset(stability, monkeypatch):
-    from hiring_bias_xai import attribution
+    from hiring_bias_xai.explain import attribution
 
     seen = []
     real = attribution.shapley

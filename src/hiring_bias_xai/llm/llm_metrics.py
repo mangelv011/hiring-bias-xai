@@ -11,9 +11,9 @@ import numpy as np
 import pandas as pd
 
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.counterfactual_effects import wilson_interval
-from hiring_bias_xai.gap_statistics import holm
-from hiring_bias_xai.llm_audit import REFERENCE_GROUP
+from hiring_bias_xai.explain.counterfactual_effects import wilson_interval
+from hiring_bias_xai.explain.gap_statistics import holm
+from hiring_bias_xai.llm.llm_audit import REFERENCE_GROUP
 
 N_BOOT = 1000
 

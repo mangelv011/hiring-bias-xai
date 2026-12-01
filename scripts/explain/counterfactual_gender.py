@@ -17,9 +17,12 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hiring_bias_xai import counterfactual, counterfactual_effects, data, first_names, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.models import BaselineModel, DebertaModel, log_odds
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.explain import counterfactual, counterfactual_effects
+from hiring_bias_xai.train.models import BaselineModel, DebertaModel, log_odds
 
 SCREENERS = ("deberta", "baseline")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

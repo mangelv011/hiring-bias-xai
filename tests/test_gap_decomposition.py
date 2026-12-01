@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from fakes import BagOfWords
 
-from hiring_bias_xai import attribution, gap_decomposition
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.explain import attribution, gap_decomposition
 
 
 def _attribution(text, weights, occupation="surgeon"):

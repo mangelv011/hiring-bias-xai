@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import counterfactual_effects as effects
+from hiring_bias_xai.explain import counterfactual_effects as effects
 
 SHARE = {"nurse": 0.9, "surgeon": 0.15, "model": 0.8}
 

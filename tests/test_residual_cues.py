@@ -1,6 +1,6 @@
 import pytest
 
-from hiring_bias_xai.counterfactual import RESIDUAL_NOUNS, first_names_in, residual_cues
+from hiring_bias_xai.explain.counterfactual import RESIDUAL_NOUNS, first_names_in, residual_cues
 
 NAMES = frozenset({"Maria", "Mark", "Will", "June", "Grace", "Lee"})
 

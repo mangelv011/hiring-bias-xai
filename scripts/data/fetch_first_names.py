@@ -5,7 +5,8 @@
 
 from pathlib import Path
 
-from hiring_bias_xai import first_names, results
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, artifacts_dir
 
 

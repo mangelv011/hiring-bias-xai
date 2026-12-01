@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.counterfactual import swap_gender
+from hiring_bias_xai.explain.counterfactual import swap_gender
 
 
 def draw_name(groups: dict, group: str, gender: str, bio_id: str) -> tuple[str, str]:

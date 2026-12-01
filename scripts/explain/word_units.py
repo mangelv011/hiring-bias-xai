@@ -10,8 +10,9 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 
-from hiring_bias_xai import data, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR
+from hiring_bias_xai.data import bios as data
 
 RULE = (
     "Units are whitespace-separated words. A unit is glued when its core (punctuation at its ends "

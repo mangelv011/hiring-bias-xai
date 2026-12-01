@@ -1,6 +1,6 @@
 import pandas as pd
 
-from hiring_bias_xai import proxy_words
+from hiring_bias_xai.mitigation import proxy_words
 
 WOMEN = (0.5, 0.0)  # (freq_female, freq_male): a word used by women only
 MEN = (0.0, 0.5)

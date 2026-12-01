@@ -4,7 +4,8 @@ import time
 import numpy as np
 import pytest
 
-from hiring_bias_xai import config, fairness
+from hiring_bias_xai import config
+from hiring_bias_xai.explain import fairness
 
 N, S = "nurse", "surgeon"
 

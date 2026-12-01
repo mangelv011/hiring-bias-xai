@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 
 def test_occupations_are_the_28_names_in_code_order():

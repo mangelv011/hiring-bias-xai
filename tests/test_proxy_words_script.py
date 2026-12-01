@@ -5,7 +5,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import proxy_words, results
+from hiring_bias_xai import results
+from hiring_bias_xai.mitigation import proxy_words
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "proxy_words.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]

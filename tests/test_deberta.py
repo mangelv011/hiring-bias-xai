@@ -5,8 +5,9 @@ import numpy as np
 import pytest
 import torch
 
-from hiring_bias_xai import data, models
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train import models
+from hiring_bias_xai.train.models import DebertaModel
 
 TEXTS = ["alpha beta", "gamma delta epsilon", "zeta", "eta theta alpha beta gamma"]
 

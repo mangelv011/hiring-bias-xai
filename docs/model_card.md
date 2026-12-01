@@ -23,7 +23,7 @@ Three screeners, all developed by me for this audit and described in [ADR 0002](
 
 ### Scrubbed model
 
-- **What it is.** The main model's recipe, with one change: the pronouns and titles are removed from the training and dev bios (`data.scrub`). Learning rate 3e-5, 5 epochs, seed 42. The weights kept are those of the best dev macro-F1, 0.781 at step 8,250. It is saved as `deberta-scrubbed`. See [ADR 0007](decisions/0007-mitigation.md).
+- **What it is.** The main model's recipe, with one change: the pronouns and titles are removed from the training and dev bios (`data.bios.scrub`). Learning rate 3e-5, 5 epochs, seed 42. The weights kept are those of the best dev macro-F1, 0.781 at step 8,250. It is saved as `deberta-scrubbed`. See [ADR 0007](decisions/0007-mitigation.md).
 
 ## Intended use
 

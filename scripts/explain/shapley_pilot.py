@@ -14,10 +14,12 @@ import numpy as np
 import torch
 from sklearn.metrics import f1_score
 
-from hiring_bias_xai import attribution, data, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.explanation_checks import spearman_correlation
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
+from hiring_bias_xai.explain.explanation_checks import spearman_correlation
+from hiring_bias_xai.train.models import DebertaModel
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 # Measured on the RTX 3050 (4 GB) with 500 dev bios, inference mode and bfloat16 autocast: peak

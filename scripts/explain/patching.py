@@ -17,9 +17,11 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hiring_bias_xai import counterfactual, data, patching, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import counterfactual, patching
+from hiring_bias_xai.train.models import DebertaModel
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 BATCH_SIZE = 32

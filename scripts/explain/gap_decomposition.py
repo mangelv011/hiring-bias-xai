@@ -11,8 +11,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from hiring_bias_xai import attribution, data, gap_decomposition, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution, gap_decomposition
 
 SCREENERS = ("deberta", "baseline")
 N_BOOT = gap_decomposition.N_BOOT

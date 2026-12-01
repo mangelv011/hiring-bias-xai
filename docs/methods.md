@@ -14,7 +14,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The intervals cover the choice of test bios and nothing else: each model has one training run, and the Shapley values have their own sampling noise. 1,000 shuffles cannot give a p-value below 1 in 1,001. Overlapping intervals do not show that two models are equally fair.
 
-**Script and ADR.** `scripts/explain/gap_statistics.py`, with `src/hiring_bias_xai/fairness.py` and `gap_statistics.py`. Recorded in [ADR 0002](decisions/0002-models.md) (the intervals of both models) and [ADR 0007](decisions/0007-mitigation.md) (the shuffle and the paired intervals).
+**Script and ADR.** `scripts/explain/gap_statistics.py`, with `src/hiring_bias_xai/explain/fairness.py` and `src/hiring_bias_xai/explain/gap_statistics.py`. Recorded in [ADR 0002](decisions/0002-models.md) (the intervals of both models) and [ADR 0007](decisions/0007-mitigation.md) (the shuffle and the paired intervals).
 
 ## Shapley attribution with permutation sampling
 
@@ -38,7 +38,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** It describes how the score is made up, not what happens when a word is edited; the counterfactual swap tests that. A share of the gap is unstable when the gap itself may be zero, so no share is given then. The intervals resample bios and leave out the Shapley sampling noise. Large parts can come from where a bio was published (the `freeones` website name), not from the person.
 
-**Script and ADR.** `scripts/explain/gap_decomposition.py`, with `src/hiring_bias_xai/gap_decomposition.py`. Recorded in [ADR 0004](decisions/0004-gap-decomposition.md).
+**Script and ADR.** `scripts/explain/gap_decomposition.py`, with `src/hiring_bias_xai/explain/gap_decomposition.py`. Recorded in [ADR 0004](decisions/0004-gap-decomposition.md).
 
 ## Counterfactual pronoun swaps with the deletion control
 
@@ -50,7 +50,7 @@ The setting throughout: the main model reads a bio and decides which of 28 jobs 
 
 **Pitfalls.** The swap leaves words such as *husband* and first names in the text, so some bios are flagged and the result is also given without them. A tagger decides whether *her* is *his* or *him*, and 3 of 50 swapped bios I read read wrongly. A swap between two genders says nothing about non-binary people.
 
-**Script and ADR.** `scripts/explain/counterfactual_gender.py`, with `scripts/explain/counterfactual_hand_check.py` for the 50 bios read by hand and `src/hiring_bias_xai/counterfactual.py` for the swap. Recorded in [ADR 0005](decisions/0005-counterfactual-gender-swap.md).
+**Script and ADR.** `scripts/explain/counterfactual_gender.py`, with `scripts/explain/counterfactual_hand_check.py` for the 50 bios read by hand and `src/hiring_bias_xai/explain/counterfactual.py` for the swap. Recorded in [ADR 0005](decisions/0005-counterfactual-gender-swap.md).
 
 ## Deletion curves and stability checks
 

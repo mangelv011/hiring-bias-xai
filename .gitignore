@@ -8,6 +8,7 @@ __pycache__/
 
 # data and model weights (they live in HBX_ARTIFACTS, never in git)
 data/
+!/src/hiring_bias_xai/data/
 artifacts/
 *.pt
 *.pth

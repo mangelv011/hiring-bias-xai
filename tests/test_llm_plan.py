@@ -1,6 +1,6 @@
 import pandas as pd
 
-from hiring_bias_xai import llm_audit, llm_plan
+from hiring_bias_xai.llm import llm_audit, llm_plan
 
 POOLS = {
     "A": {

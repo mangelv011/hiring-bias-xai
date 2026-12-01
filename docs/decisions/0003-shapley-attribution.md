@@ -99,7 +99,7 @@ So for the main model, per-word values, and especially the ranking of low-value 
 
 A unit is a whitespace-separated word, so punctuation can glue two words into one unit: `shoot...she`, `Humor/Romance`, `she/her/hers`. `scripts/explain/word_units.py` counts them on the 1,721 showcase bios (`results/word_units.json`). Of 100,246 units, 1,171 (1.17%) are glued: letters on both sides of punctuation inside the unit, apostrophes excepted. Of those, 14 contain a gender word. Counting the 4,986 units that are a gender word on their own, 14 of 5,000 gendered units (0.28%) are glued. A finer unit would split these 14 and leave the other 4,986 alone, so it would change at most 0.28% of the gendered units, under the 1% at which a rerun would be worth its two hours of GPU. Glued units with no gender word are split in a finer unit too, and their values are shared between two words. The run was not repeated with a finer unit.
 
-A gender word is a unit whose core (lower case, punctuation at its ends removed) is one of the words `data.scrub` removes. `she,` and `(her)` count; `sheriff` and `shoot...she` do not.
+A gender word is a unit whose core (lower case, punctuation at its ends removed) is one of the words `data.bios.scrub` removes. `she,` and `(her)` count; `sheriff` and `shoot...she` do not.
 
 ## F2: how the two bios are picked
 

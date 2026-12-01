@@ -11,8 +11,10 @@ from statistics import mean, median
 
 import numpy as np
 
-from hiring_bias_xai import data, llm_audit, llm_profiles, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.llm import llm_audit, llm_profiles
 
 N_MATCH = 2  # per job: 6 jobs x (2 + 3) = 30 profiles
 N_NONMATCH = 3

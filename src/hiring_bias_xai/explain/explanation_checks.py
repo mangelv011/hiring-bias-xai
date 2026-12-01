@@ -13,10 +13,10 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from hiring_bias_xai.attribution import remove_words
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.data import word_core
-from hiring_bias_xai.models import Classifier, log_odds
+from hiring_bias_xai.data.bios import word_core
+from hiring_bias_xai.explain.attribution import remove_words
+from hiring_bias_xai.train.models import Classifier, log_odds
 
 
 def words_to_remove(n_words: int, percent: int) -> int:

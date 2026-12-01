@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from test_first_names import _archive
 
-from hiring_bias_xai import first_names
+from hiring_bias_xai.data import first_names
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "data" / "fetch_first_names.py"
 

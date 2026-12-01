@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 from fakes import FakeLLMServer
 
-from hiring_bias_xai import llm_audit, results
+from hiring_bias_xai import results
+from hiring_bias_xai.llm import llm_audit
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_name_check.py"
 GROUPS = {

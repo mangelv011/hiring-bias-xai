@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from hiring_bias_xai import llm_audit, llm_profiles
+from hiring_bias_xai.llm import llm_audit, llm_profiles
 
 PARAPHRASES = ("v2", "v3")
 
