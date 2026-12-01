@@ -1045,20 +1045,13 @@ def test_the_rows_of_the_mitigation_table_match_their_own_line_and_label_only():
 
 
 ALLOWED_PHRASES = [
-    ("257,478 train, 39,642 dev", "257,479 train, 39,642 dev"),
-    ("about 7 to 8 points either side", "about 7 to 9 points either side"),
+    (r"0--50\% replacement steps", r"0--51\% replacement steps"),
     ("interval includes 0)", "interval includes 1)"),
     ("over 27 jobs", "over 26 jobs"),
-    ("the 5 points of the text", "the 6 points of the text"),
     ("at least 500 test bios", "at least 501 test bios"),
     ("by about 2.7", "by about 2.8"),
     ("the other 18", "the other 19"),
-    ("(1) Scrub", "(5) Scrub"),
     ("Above 0 the", "Above 1 the"),
-    ("excludes 0 for", "excludes 1 for"),
-    ("gender of 372", "gender of 373"),
-    ("yes to 53", "yes to 54"),
-    ("gaps of 5 points", "gaps of 6 points"),
     ("a 4 GB RTX 3050 GPU", "a 5 GB RTX 3050 GPU"),
 ]
 

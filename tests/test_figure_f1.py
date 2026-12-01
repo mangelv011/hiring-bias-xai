@@ -187,7 +187,7 @@ def test_labels_of_example_dots_that_nearly_coincide_do_not_overlap(results):
         plt.close(fig)
 
 
-FINDING = "The more a job is held by one gender, the more the model favours that gender."
+FINDING = "Across jobs, shortlist gaps rise with women's training share."
 
 
 def test_the_title_states_the_finding_in_plain_words(figure):

@@ -352,7 +352,7 @@ def test_the_report_describes_the_data_the_models_and_the_gap_plainly():
         "test on all 99,069 test bios",
         "Common Crawl",
         "select on 10,000 of the dev bios",
-        "(rapper) to 93\% (dietitian) in the training bios",
+        r"(rapper) to 93\% (dietitian) in the training bios",
         "(dietitian, nurse, fashion model)",
         "reading at most 256 tokens",
         "TF-IDF (weighted counts of words and word pairs)",
@@ -403,15 +403,16 @@ def test_the_figure_captions_explain_what_a_reader_needs():
     report = _report()
     for phrase in (
         "The ten words with the largest contribution to the score gap",
-        "The signed sum for fashion model is 61\% of its score gap",
+        r"The signed sum for fashion model is 61\% of its score gap",
         "The surgeon gap interval includes zero",
-        "emb.\ is the input layer",
+        r"emb.\ is the input layer",
         "Rank correlation of the main Shapley ranking",
         "hidden when narrower than the marker",
         "orange dots are the six jobs used for the explanations",
         "The text is the start of the bio",
-        "origin groups are in the text and in \\texttt{docs/results.md}",
-        "the 5 points of the text are the outer bound of its interval, not a margin fixed",
+        "The top dot compares women's and men's bundles",
+        "Other dots compare each arm with no header",
+        r"pointwise 95\% intervals",
     ):
         assert phrase in report, phrase
 
