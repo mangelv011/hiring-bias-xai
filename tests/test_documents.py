@@ -235,47 +235,52 @@ def _report():
     return " ".join(_read("report/main.tex").split())
 
 
-def test_the_report_says_how_many_bios_each_stability_check_uses():
-    assert "different seeds (100 bios)" in _report()
-
-
-def test_the_report_says_the_intervals_are_too_wide_to_separate_what_it_compares():
+def test_the_report_names_the_bio_count_and_signed_rank_limit():
     report = _report()
-    assert "these per-job intervals overlap, so only the overall cut is established" in report
-    assert "but each interval reaches about 7 to 8 points either side of its estimate" in report
-    assert "so a smaller difference could not be seen" in report
-    assert "The intervals overlap, so I find no reaction to gender beyond the edit" in report
-    assert "would not show" in report
+    assert "On 100 bios, changing the sampling seed" in report
+    assert "positive and negative contributions can have the same rank" in report
 
 
-def test_the_report_gives_the_surgeon_gap_as_a_breakdown_and_says_so_once():
+def test_the_report_does_not_infer_paired_differences_from_marginal_intervals():
     report = _report()
-    assert report.count("a breakdown of the score, not the effect of changing the words") == 1
+    assert "no paired interval for the difference" in report
+    assert "I have no paired comparison of (c) and (d)" in report
+    assert "per-job changes as point estimates" in report
+    assert "intervals overlap" not in report
 
 
-def test_the_report_explains_freeones_once_as_a_possible_trace_of_the_work_or_the_site():
+def test_the_report_explains_the_baseline_of_the_gap_decomposition():
     report = _report()
-    assert "It says nothing about the person's work" not in report
-    assert "\\paragraph{A gendered shortcut found with the explanations.}" in report
-    assert report.count("may reflect the work or where the bio was published") == 1
+    assert "full-bio score minus the empty-bio score" in report
+    assert "empty-bio score cancels between groups" in report
+
+
+def test_the_report_distinguishes_the_freeones_contribution_from_the_proxy_edit():
+    report = _report()
     assert report.count("the name of a website listing adult performers") == 1
-    assert "where some bios were published" not in report
+    assert "contributes +0.95 score points" in report
+    assert "The edit measures the six words together" in report
+    assert "gendered shortcut" not in report
 
 
 def test_the_report_says_the_mitigation_gap_is_over_27_jobs_and_gives_the_interval_of_the_change():
     report = _report()
-    assert "so the gap is the root mean square over 27 jobs" in report
+    assert (
+        "I calculate the gap over 27 jobs because no dietitian bios labelled male remain" in report
+    )
     assert "Change vs (a)" in report
     assert "$-0.025$ [$-0.035,-0.012$]" in report
     assert "$-0.002$ [$-0.005,0.000$]" in report
 
 
-def test_the_abstract_is_about_130_words_with_its_four_numbers():
-    abstract = _report().split("\\begin{abstract}")[1].split("\\end{abstract}")[0]
+def test_the_abstract_states_the_scope_of_each_headline():
+    abstract = _report().split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
     assert len(abstract.split()) <= 140
-    for number in ("76 men but 56 women", "20\\% (8\\% to 30\\%)", "no gap of 5 points or more"):
-        assert number in abstract, number
-    assert "readable from the model's last layer once the pronouns are gone" in abstract
+    assert "Across jobs" in abstract
+    assert "76 men but 56 women" in abstract
+    assert "after seeing five results, with one seed per model" in abstract
+    assert "name-and-pronoun bundles" in abstract
+    assert "extends beyond the planned" in abstract
 
 
 def test_the_report_leaves_out_f4_f7_patching_and_the_sentences_the_cut_removed():
@@ -294,14 +299,14 @@ def test_the_report_leaves_out_f4_f7_patching_and_the_sentences_the_cut_removed(
         assert gone not in report, gone
     assert "patching" not in report.lower()
     assert "Swapping changes 6.9\\% [5.7, 8.1]" in report
-    assert "deleting the same words changes 6.3\\% [5.2, 7.5]" in report
+    assert "scrubbing changes 6.3\\% [5.2, 7.5]" in report
 
 
-def test_the_report_says_the_stated_reasons_were_sorted_by_a_keyword_rule():
+def test_the_report_scopes_the_hand_check_and_reports_missed_mentions():
     report = _report()
-    assert "by a keyword rule (82\% in a hand check of 50) give a reason" in report
-    assert "was decided by a keyword rule, checked by hand on 50 cases (90\% agreement)" in report
-    assert "labelled by one reader" not in report
+    assert "arms whose flip rates exceeded both noise controls yielded 594 flips" in report
+    assert "the rule missed 5 of the nine mentions" in report
+    assert "I wrote the keyword rule and saw its answers" in report
 
 
 def test_the_model_card_does_not_vouch_for_the_data_it_never_saw():
@@ -327,10 +332,11 @@ def test_the_models_record_says_what_was_done_with_the_explanations_and_the_llm(
         assert phrase in head
 
 
-def test_the_results_page_reads_freeones_as_a_possible_trace_and_separates_the_breakdown():
+def test_the_results_page_scopes_the_freeones_attribution_to_the_sample():
     results = _read("docs/results.md")
-    assert "may reflect" in results and "likely spurious correlation" not in results
-    assert "not the effect of changing the words" in results
+    assert "This contribution describes the sampled bios" in results
+    assert "This edit measures the six words together" in results
+    assert "gendered shortcut" not in results
 
 
 def test_the_results_page_explains_why_condition_a_differs_from_the_first_table():
@@ -343,15 +349,14 @@ def test_the_report_describes_the_data_the_models_and_the_gap_plainly():
     report = _report()
     for phrase in (
         "English short biographies, each labelled with one of 28 jobs",
-        "257,478 train, 39,642 dev and 99,069 test bios",
+        "test on all 99,069 test bios",
         "Common Crawl",
         "select on 10,000 of the dev bios",
         "(rapper) to 93\% (dietitian) in the training bios",
         "(dietitian, nurse, fashion model)",
         "reading at most 256 tokens",
         "TF-IDF (weighted counts of words and word pairs)",
-        "overall shortlist gap is lower than the baseline's (0.148 against 0.167),",
-        "explanations can help",
+        "overall shortlist gap is lower than the baseline's (0.148 against 0.167).",
         "Change vs (a)",
     ):
         assert phrase in report, phrase
@@ -360,25 +365,24 @@ def test_the_report_describes_the_data_the_models_and_the_gap_plainly():
 
 def test_the_report_links_the_explanations_to_the_fix_and_states_the_ai_assistance():
     report = _report()
-    assert "which is why I scrub them" in report
-    assert "next hypothesis, that a few words carry the rest, and it does not hold" in report
-    assert "which cut the gap by a fifth in one run" in report
-    assert "I used an AI coding assistant for implementation and editing;" in report
+    assert "I used the score gap decomposition to choose which cues to edit" in report
+    assert (
+        "I used an AI coding assistant for implementation and editing; "
+        "I designed the audit, chose the methods and checked every result."
+    ) in report
 
 
-def test_the_chance_level_is_named_as_the_95th_percentile_of_what_chance_gives():
-    for name in ("report/main.tex", "README.md", "docs/results.md"):
-        text = " ".join(_read(name).split())
-        assert "twice what chance gives" not in text, name
-        if name == "README.md":
-            continue  # its key findings are one line each and no longer carry the chance level
-        assert "twice the 95th percentile of what chance gives (0.050)" in text, name
+def test_the_mitigation_null_percentile_is_for_condition_d():
+    report = _report()
+    assert "For (d), the observed gap is more than twice 0.049" in report
+    assert "95th percentile from within-job gender reshuffles" in report
+    assert "Condition (d) has a 95th null percentile of 0.049" in _read("docs/results.md")
 
 
-def test_the_readme_reads_freeones_as_a_possible_trace_not_a_spurious_correlation():
+def test_the_readme_describes_freeones_as_an_estimated_contribution():
     readme = _read("README.md")
-    assert "may reflect" in readme and "spurious" not in readme
-    assert "I did not check" not in readme
+    assert "the largest estimated word contribution comes from *freeones*" in readme
+    assert "54 of 150 women's bios and none of 150 men's" in readme
 
 
 def test_the_readme_cite_section_states_the_ai_assistance():
@@ -399,8 +403,8 @@ def test_the_figure_captions_explain_what_a_reader_needs():
     report = _report()
     for phrase in (
         "The ten words with the largest contribution to the score gap",
-        "The ten words make up 61\% of the fashion model gap",
-        "no share is given for surgeon, whose gap interval includes 0",
+        "The signed sum for fashion model is 61\% of its score gap",
+        "The surgeon gap interval includes zero",
         "emb.\ is the input layer",
         "Rank correlation of the main Shapley ranking",
         "hidden when narrower than the marker",
@@ -422,14 +426,11 @@ def test_the_readme_links_the_report_near_the_top_and_in_how_to_read_this():
     assert "report/main.pdf" in readme.split("**How to read this.**")[1].split("## ")[0]
 
 
-def test_the_readme_answers_why_in_its_first_screen():
-    top = "\n".join(_read("README.md").splitlines()[:30])
-    assert "Pronouns push scores towards the gender that usually holds a job" in top
-    assert (
-        "Other words that go with gender, such as a website name found only in women's bios" in top
-    )
-    assert "Gender is also still readable inside the model after the pronouns are removed" in top
-    assert "uses explainable-AI methods to find out why" not in top
+def test_the_readme_introduces_the_methods_and_the_scope():
+    top = _read("README.md").split("## Limits and intended use")[0]
+    assert "higher training share of women is associated with a larger shortlist gap" in top
+    assert "word-level Shapley values" in top
+    assert "linear probe" in top
 
 
 def test_why_it_matters_comes_right_after_the_opening_and_before_the_key_findings():
@@ -465,6 +466,6 @@ def test_the_results_page_alt_texts_describe_the_simplified_figures():
     assert "for a man" not in alts["f2_shapley_cases"]
     assert "patch" not in alts["f6_probing"].lower() and "layer 4" not in alts["f6_probing"]
     assert "eight name arms" not in alts["f8_llm_screener"]
-    assert "any name" in alts["f8_llm_screener"]
+    assert "named bundles versus no header" in alts["f8_llm_screener"]
     row = next(line for line in text.splitlines() if line.startswith("| F6 |"))
     assert "patching" not in row.lower()

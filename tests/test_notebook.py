@@ -15,7 +15,7 @@ SECTIONS = [
     "Models and training",
     "The bias (F1)",
     "Local explanation: single decisions (F2)",
-    "Global explanation: which words make the gap (F3)",
+    "Aggregate explanation: which words make the gap (F3)",
     "Checking the explanations (F5)",
     "Inside the model (F6)",
     "Mitigation",
@@ -25,7 +25,7 @@ SECTIONS = [
 ]
 FIGURES = {
     "The bias (F1)": ["f1_gap_vs_share.png"],
-    "Global explanation: which words make the gap (F3)": ["f3_gap_words.png"],
+    "Aggregate explanation: which words make the gap (F3)": ["f3_gap_words.png"],
     "Local explanation: single decisions (F2)": ["f2_shapley_cases.png"],
     "Checking the explanations (F5)": ["f5_explanation_checks.png"],
     "Inside the model (F6)": ["f6_probing.png"],
@@ -176,9 +176,9 @@ def test_the_f4_text_reads_the_direction_of_the_flips_from_the_results(nb):
     assert "no extra reaction" not in text
 
 
-def test_the_pooled_name_contrast_is_called_a_lead_and_its_limit_is_stated(nb):
+def test_the_pooled_bundle_contrast_is_exploratory_and_its_limit_is_stated(nb):
     text = _text(nb, "LLM screener (F8)") + source(nb["cells"][-1])
-    assert "lead" in text
+    assert "exploratory" in text
     assert "cancel" in text
 
 
@@ -194,11 +194,13 @@ def test_the_limits_say_the_task_is_a_proxy_and_attribution_was_not_tried_with_g
     assert "gradient" in limits
 
 
-def test_the_first_cell_says_it_is_a_results_viewer_and_points_to_the_script_table(nb):
+def test_the_first_cell_names_the_entry_points_and_saved_outputs(nb):
     intro = source(nb["cells"][0])
-    assert "results viewer" in intro
-    assert "each stage is one script" in " ".join(intro.split())
-    assert "docs/results.md#reproduce-every-result" in intro
+    for directory in ("data", "train", "explain"):
+        assert f"scripts/{directory}/" in intro
+    assert "scripts/README.md" in intro
+    assert "reads selected saved outputs" in intro
+    assert "runs no training" in intro
 
 
 def _all_text(nb):
@@ -211,18 +213,11 @@ def _titled(nb, title):
     return source(head) + "\n" + _text(nb, title)
 
 
-def test_the_first_cell_gives_a_short_answer_in_three_sentences(nb):
-    intro = source(nb["cells"][0])
-    answer = intro.split("**Short answer.**")[1].split("\n\n")[0]
-    assert len(re.findall(r"[.!?](?:\s|$)", answer)) == 3
-    assert "pronouns push scores towards the gender that usually holds a job" in answer
-
-
 def test_the_notebook_says_what_i_would_do_before_the_limits(nb):
     text = _titled(nb, "What I would do")
     for who in ("model team", "compliance team"):
         assert who in text
-    assert "LEACE" in text and "never word by word" in text
+    assert "LEACE" in text and "needs evidence about that bio" in text
 
 
 def test_the_notebook_defines_its_terms_where_it_first_uses_them(nb):
@@ -231,7 +226,7 @@ def test_the_notebook_defines_its_terms_where_it_first_uses_them(nb):
     assert "overall shortlist gap" in bias and "root mean square" in bias
     assert "`[UNK]` is" in _titled(nb, "Checking the explanations (F5)")
     llm = _titled(nb, "LLM screener (F8)")
-    assert "origin groups" in llm and "no name" in llm and "Spain" in llm
+    assert "name pools" in llm and "no-header" in llm and "Spain" in llm
 
 
 def test_every_figure_has_a_sentence_that_says_how_to_read_it(nb):
@@ -265,7 +260,7 @@ def test_the_mitigation_table_gives_the_interval_of_the_change_in_the_gap(nb):
     assert "Change in gap vs (a)" in text
 
 
-def test_the_notebook_reads_freeones_as_a_possible_trace(nb):
+def test_the_notebook_scopes_freeones_to_the_sample(nb):
     text = " ".join(_all_text(nb).split())
-    assert "may reflect the work or where the bio was published" in text
-    assert "spurious" not in text
+    assert "This attribution describes the sampled bios" in text
+    assert "gendered shortcut" not in text
