@@ -332,6 +332,8 @@ Limits. One model and one prompt, with two rewordings; six jobs; 600 profiles, o
 
 ## Which script makes which figure
 
+[Script index](../scripts/README.md)
+
 For each figure: the script that computes the result, the file it writes and the script that draws the figure. F2 also reads the per-bio Shapley files kept in `HBX_ARTIFACTS`.
 
 | Figure | Result | Computed by | Writes | Drawn by |

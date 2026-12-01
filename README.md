@@ -77,6 +77,8 @@ tests/                 pytest suite, run by CI on every pull request
 
 ## How to run
 
+[Script index](scripts/README.md)
+
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The lock file pins PyTorch to the CUDA 12.8 build. Run the steps in this order; times are measured on the RTX 3050 Laptop GPU (4 GB). Experiments store their inputs and intermediates outside the repository, in `HBX_ARTIFACTS` (default `~/.cache/hiring-bias-xai`). On Windows, use a short path for this directory to avoid long cache filenames. It holds downloaded data and pretrained weights (`hf/`), trained models (`models/`), name lists (`ine/` and `names/`), test predictions (`predictions/`), per-bio Shapley values (`attributions/`) and probe inputs and partial results (`probing/`). Each command is `uv run python scripts/<name>.py`, with the arguments listed in [docs/results.md](docs/results.md#reproduce-every-result). Without `uv`: `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128`, then `pip install -e . --no-deps`.
 
 | Step | Commands, in order | Time |
