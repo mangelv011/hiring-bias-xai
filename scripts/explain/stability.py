@@ -3,7 +3,8 @@
 Three checks, each with an expectation written before the run and a threshold (`passed` is true
 only when the median Spearman correlation and the median top-10 overlap both reach theirs):
 
-- seed: the saved values (seed 42) against a second run with seed 7 (`scripts/stability_runs.py`),
+- seed: the saved values (seed 42) against a second run with seed 7
+  (`scripts/explain/stability_runs.py`),
   on the stratified sample of 100 bios;
 - removal: the saved values (`delete`) against a run with `unk` and the same orders, same sample;
 - method: the saved values against leave-one-out occlusion, on all showcase-subset bios.

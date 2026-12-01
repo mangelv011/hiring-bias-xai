@@ -48,7 +48,7 @@ def test_forward_passes_of_training_and_inference_run_in_bfloat16_on_the_gpu(
 @pytest.mark.gpu
 @pytest.mark.slow
 def test_the_trained_checkpoint_predicts_ten_real_bios_twice_with_identical_outputs():
-    # Needs the checkpoint that scripts/train_deberta.py saves and the real dataset.
+    # Needs the checkpoint that scripts/train/train_deberta.py saves and the real dataset.
     from hiring_bias_xai import data
     from hiring_bias_xai.models import DebertaModel
 

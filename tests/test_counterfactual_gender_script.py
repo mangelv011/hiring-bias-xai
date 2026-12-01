@@ -10,7 +10,7 @@ from fakes import FakeClassifier, Hashed
 
 from hiring_bias_xai import data, first_names
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "counterfactual_gender.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "counterfactual_gender.py"
 OCCUPATIONS = ["surgeon", "software_engineer", "composer", "dietitian", "nurse", "model"]
 BIOS = [
     ("She trains her team and he thanks her.", "female"),

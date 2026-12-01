@@ -6,7 +6,8 @@ the true occupation and the flip direction are summarised per showcase occupatio
 with and without the bios that carry a residual cue (`counterfactual.residual_cues`).
 Writes `results/counterfactual_gender.csv` and `results/counterfactual_gender.json`; the json
 also holds the summary of the committed hand check (`results/counterfactual_hand_check.csv`).
-Needs the saved models and `scripts/fetch_first_names.py` run first; the main model uses the GPU.
+Needs the saved models and `scripts/data/fetch_first_names.py` run first; the main model uses
+the GPU.
 """
 
 from collections import Counter

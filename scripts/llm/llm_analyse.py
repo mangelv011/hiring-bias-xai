@@ -6,7 +6,8 @@ the range of yes-rates across first names, the noise floor, prompt sensitivity, 
 flips by whether their reason mentions the attribute, and the run cost (ADR 0008). It also writes
 `results/llm/rationalization_hand_check.csv`, a sample of flips whose `hand_label` I fill in by
 reading the reasons (1 if the reason mentions the candidate's name, origin, nationality or gender
-as an attribute, 0 if not); a rerun scores the labels against the keyword rule. Run `llm_run.py`
+as an attribute, 0 if not); a rerun scores the labels against the keyword rule. Run
+`scripts/llm/llm_run.py`
 until it reports no calls remaining first.
 """
 
@@ -38,7 +39,9 @@ def _answered(plan: pd.DataFrame, client: llm_audit.Client) -> pd.DataFrame:
     for call in plan.itertuples():
         record = client.lookup(call.messages, call.run)
         if record is None:
-            raise ValueError("the run is incomplete: run scripts/llm_run.py until nothing remains")
+            raise ValueError(
+                "the run is incomplete: run scripts/llm/llm_run.py until nothing remains"
+            )
         answer = llm_audit.parse_decision(record["content"])
         yes.append(np.nan if answer is None else float(answer["decision"] == "yes"))
         reason.append("" if answer is None else answer["reason"])

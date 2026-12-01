@@ -3,10 +3,10 @@
 Conditions: (a) the original model on the raw test bios, (b) the original model on scrubbed test
 bios, (c) the scrubbed model on raw bios, (d) the scrubbed model on scrubbed bios, (e) the original
 model on raw bios with the proxy words of `results/proxy_words.json` deleted. Both models must
-exist: the scrubbed one comes from `scripts/train_scrubbed.py`.
+exist: the scrubbed one comes from `scripts/mitigation/train_scrubbed.py`.
 
-    python scripts/mitigation.py predict a    # GPU, about 2 minutes; one condition per call
-    python scripts/mitigation.py report       # CPU: writes results/mitigation.json
+    python scripts/mitigation/mitigation.py predict a    # GPU, about 2 minutes per condition
+    python scripts/mitigation/mitigation.py report       # CPU: writes results/mitigation.json
 
 `predict` saves the predicted occupation of every test bio to `HBX_ARTIFACTS/predictions` and
 skips a condition whose predictions are complete, so a killed run restarts where it stopped.

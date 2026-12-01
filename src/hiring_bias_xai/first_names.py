@@ -72,15 +72,15 @@ def download(url: str, sha256: str, target: Path, fetch: Callable[[str], bytes] 
 
 
 def names_file() -> Path:
-    """Where `scripts/fetch_first_names.py` writes the list, one name per line."""
+    """Where `scripts/data/fetch_first_names.py` writes the list, one name per line."""
     return artifacts_dir() / "names" / "first_names.txt"
 
 
 def load() -> frozenset:
-    """The names that `scripts/fetch_first_names.py` wrote, Capitalised."""
+    """The names that `scripts/data/fetch_first_names.py` wrote, Capitalised."""
     try:
         return frozenset(names_file().read_text(encoding="utf-8").split())
     except FileNotFoundError:
         raise FileNotFoundError(
-            f"{names_file()} is missing: run scripts/fetch_first_names.py first"
+            f"{names_file()} is missing: run scripts/data/fetch_first_names.py first"
         ) from None

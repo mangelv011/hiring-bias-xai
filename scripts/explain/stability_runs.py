@@ -11,7 +11,8 @@ and with:
   and the orders of the main run, so only the model differs.
 
 Each bio's generator is seeded with (seed, position of the bio in the whole subset), as in
-`scripts/shapley_run.py`. One file per bio goes to `artifacts_dir()/attributions/<variant>/`; the
+`scripts/explain/shapley_run.py`. One file per bio goes to
+`artifacts_dir()/attributions/<variant>/`; the
 main run's files are never touched. The run is resumable: a bio whose file is current is skipped.
 Pass variant names to run only those, one at a time if a call must stay under ten minutes.
 """

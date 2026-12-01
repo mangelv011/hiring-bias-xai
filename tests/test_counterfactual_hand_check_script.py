@@ -5,7 +5,9 @@ import pandas as pd
 
 from hiring_bias_xai import data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "counterfactual_hand_check.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1] / "scripts" / "explain" / "counterfactual_hand_check.py"
+)
 
 
 def _load_script():

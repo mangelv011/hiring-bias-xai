@@ -2,7 +2,7 @@ import importlib.util
 import re
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_docs.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "checks" / "check_docs.py"
 
 
 def _load():
@@ -411,7 +411,7 @@ def test_main_prints_each_problem_and_returns_one(tmp_path, capsys):
 
 def test_ci_runs_the_docs_check():
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "- run: python scripts/check_docs.py\n" in ci
+    assert "- run: python scripts/checks/check_docs.py\n" in ci
 
 
 def test_an_indented_hash_line_of_four_spaces_is_not_a_heading(tmp_path):
@@ -541,6 +541,7 @@ def test_documents_are_listed_in_a_fixed_order(tmp_path):
         tmp_path,
         {
             "README.md": "x",
+            "scripts/README.md": "x",
             "docs/b.md": "x",
             "docs/a.md": "x",
             "docs/decisions/0002-b.md": "x",
@@ -554,6 +555,7 @@ def test_documents_are_listed_in_a_fixed_order(tmp_path):
         "docs/b.md",
         "docs/decisions/0001-a.md",
         "docs/decisions/0002-b.md",
+        "scripts/README.md",
     ]
 
 

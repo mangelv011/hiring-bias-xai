@@ -1,7 +1,7 @@
 """Word-level Shapley values of both screeners on the showcase subset, target = true occupation.
 
 The removal and the number of permutations come from `results/shapley_pilot.json`, so run
-`scripts/shapley_pilot.py` first. One file per bio and screener goes to
+`scripts/explain/shapley_pilot.py` first. One file per bio and screener goes to
 `artifacts_dir()/attributions/<screener>/`, and the run is resumable: a bio whose file exists, is
 readable and was made with the same settings is skipped. Summary statistics are read back from
 those files and written to `results/shapley_summary.json`.
@@ -64,7 +64,7 @@ def _summarise(name: str, subset) -> dict:
 def main(results_dir: Path = RESULTS_DIR) -> None:
     pilot_file = results_dir / "shapley_pilot.json"
     if not pilot_file.is_file():
-        raise SystemExit(f"{pilot_file} is missing: run scripts/shapley_pilot.py first")
+        raise SystemExit(f"{pilot_file} is missing: run scripts/explain/shapley_pilot.py first")
     pilot = json.loads(pilot_file.read_text())
     chosen = pilot["chosen"]
     if chosen["method"] != "shapley":

@@ -8,7 +8,7 @@ import pytest
 
 from hiring_bias_xai import data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "prepare_data.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "data" / "prepare_data.py"
 
 
 def _raw(groups):

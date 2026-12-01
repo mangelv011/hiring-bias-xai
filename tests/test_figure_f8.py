@@ -15,7 +15,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f8.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f8.py"
 
 
 SAME = "Women's and men's names get about the same yes-rate; any name lowers it."

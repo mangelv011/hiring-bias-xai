@@ -144,7 +144,7 @@ def test_each_section_names_the_scripts_that_made_its_results_and_they_exist(nb)
     for title, cells in _sections(nb).items():
         if title in ("What I would do", "Limits"):
             continue
-        scripts = re.findall(r"scripts/\w+\.py", "\n".join(source(c) for c in cells))
+        scripts = re.findall(r"scripts/\w+/\w+\.py", "\n".join(source(c) for c in cells))
         assert scripts, title
         assert [s for s in scripts if not (ROOT / s).is_file()] == [], title
 

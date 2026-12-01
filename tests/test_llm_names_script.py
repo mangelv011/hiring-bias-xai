@@ -6,7 +6,7 @@ from test_ine_names import _files
 
 from hiring_bias_xai import first_names, ine_names
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm_names.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_names.py"
 
 
 def _load_script():

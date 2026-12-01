@@ -9,7 +9,7 @@ SRC = "src/hiring_bias_xai/"
 TECHNIQUES = {
     "Bootstrap intervals and the permutation null": {
         "figure": "F1",
-        "scripts": ["gap_statistics.py"],
+        "scripts": ["explain/gap_statistics.py"],
         "adrs": ["0002", "0007"],
         "code": [
             (SRC + "fairness.py", "def evaluate"),
@@ -18,19 +18,23 @@ TECHNIQUES = {
     },
     "Shapley attribution with permutation sampling": {
         "figure": "F2",
-        "scripts": ["shapley_pilot.py", "shapley_run.py", "shapley_stability.py"],
+        "scripts": [
+            "explain/shapley_pilot.py",
+            "explain/shapley_run.py",
+            "explain/shapley_stability.py",
+        ],
         "adrs": ["0003"],
         "code": [(SRC + "attribution.py", "def shapley")],
     },
     "Gap decomposition": {
         "figure": "F3",
-        "scripts": ["gap_decomposition.py"],
+        "scripts": ["explain/gap_decomposition.py"],
         "adrs": ["0004"],
         "code": [(SRC + "gap_decomposition.py", "def decompose")],
     },
     "Counterfactual pronoun swaps with the deletion control": {
         "figure": "F4",
-        "scripts": ["counterfactual_gender.py", "counterfactual_hand_check.py"],
+        "scripts": ["explain/counterfactual_gender.py", "explain/counterfactual_hand_check.py"],
         "adrs": ["0005"],
         "code": [
             (SRC + "counterfactual.py", "def swap_gender"),
@@ -39,7 +43,11 @@ TECHNIQUES = {
     },
     "Deletion curves and stability checks": {
         "figure": "F5",
-        "scripts": ["deletion_curves.py", "stability_runs.py", "stability.py"],
+        "scripts": [
+            "explain/deletion_curves.py",
+            "explain/stability_runs.py",
+            "explain/stability.py",
+        ],
         "adrs": ["0003"],
         "code": [
             (SRC + "explanation_checks.py", "def deletion_curve"),
@@ -48,30 +56,34 @@ TECHNIQUES = {
     },
     "Linear probing": {
         "figure": "F6",
-        "scripts": ["probing_features.py", "probing.py"],
+        "scripts": ["explain/probing_features.py", "explain/probing.py"],
         "adrs": ["0006"],
         "code": [(SRC + "probing.py", "def probe")],
     },
     "Activation patching": {
         "figure": "F6",
-        "scripts": ["patching.py"],
+        "scripts": ["explain/patching.py"],
         "adrs": ["0006"],
         "code": [(SRC + "patching.py", "def patch_pairs")],
     },
     "Scrubbed retraining and proxy-word masking": {
         "figure": "F7",
-        "scripts": ["train_scrubbed.py", "proxy_words.py", "mitigation.py"],
+        "scripts": [
+            "mitigation/train_scrubbed.py",
+            "mitigation/proxy_words.py",
+            "mitigation/mitigation.py",
+        ],
         "adrs": ["0007"],
         "code": [(SRC + "proxy_words.py", "def mask_words")],
     },
     "Black-box name audit with manipulation check and noise floor": {
         "figure": "F8",
         "scripts": [
-            "llm_names.py",
-            "llm_name_check.py",
-            "llm_pilot.py",
-            "llm_run.py",
-            "llm_analyse.py",
+            "llm/llm_names.py",
+            "llm/llm_name_check.py",
+            "llm/llm_pilot.py",
+            "llm/llm_run.py",
+            "llm/llm_analyse.py",
         ],
         "adrs": ["0008"],
         "code": [
@@ -93,8 +105,9 @@ PLUMBING = {
 } | {
     "scripts/" + name
     for name in (
-        "prepare_data.py train_baseline.py train_deberta.py fetch_first_names.py word_units.py "
-        "check_deuteranopia.py check_docs.py"
+        "data/prepare_data.py data/fetch_first_names.py train/train_baseline.py "
+        "train/train_deberta.py explain/word_units.py checks/check_deuteranopia.py "
+        "checks/check_docs.py"
     ).split()
 }
 
@@ -123,9 +136,9 @@ def test_each_technique_is_found_in_the_code_it_is_mapped_to():
 def test_every_module_and_script_is_a_technique_or_plumbing():
     mapped = {file for t in TECHNIQUES.values() for file, _ in t["code"]}
     mapped |= {"scripts/" + s for t in TECHNIQUES.values() for s in t["scripts"]}
-    mapped |= {f"scripts/figure_f{n}.py" for n in range(1, 9)}
+    mapped |= {f"scripts/figures/figure_f{n}.py" for n in range(1, 9)}
     found = {p.relative_to(ROOT).as_posix() for p in (ROOT / "src").rglob("*.py")}
-    found |= {p.relative_to(ROOT).as_posix() for p in (ROOT / "scripts").glob("*.py")}
+    found |= {p.relative_to(ROOT).as_posix() for p in (ROOT / "scripts").rglob("*.py")}
     assert found - mapped - PLUMBING == set()
 
 

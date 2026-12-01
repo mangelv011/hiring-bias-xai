@@ -1,6 +1,6 @@
 # 0006. Probing for gender and activation patching
 
-Status: accepted. Implemented in `src/hiring_bias_xai/probing.py` and `patching.py` (statistics), `models.py` (`DebertaModel.batches`, `representations`, `states`, `patched_logits`); run by `scripts/probing_features.py`, `scripts/probing.py` and `scripts/patching.py`; drawn by `scripts/figure_f6.py`.
+Status: accepted. Implemented in `src/hiring_bias_xai/probing.py` and `patching.py` (statistics), `models.py` (`DebertaModel.batches`, `representations`, `states`, `patched_logits`); run by `scripts/explain/probing_features.py`, `scripts/explain/probing.py` and `scripts/explain/patching.py`; drawn by `scripts/figures/figure_f6.py`.
 
 ## Context
 

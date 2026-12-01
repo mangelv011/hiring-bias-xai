@@ -7,7 +7,7 @@ import pytest
 
 from hiring_bias_xai import proxy_words, results
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "proxy_words.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "mitigation" / "proxy_words.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]
 FEMALE_DOMINATED = ["dietitian", "nurse", "model"]
 COLUMNS = [

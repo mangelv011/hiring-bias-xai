@@ -8,7 +8,7 @@ from fakes import Hashed
 
 from hiring_bias_xai import attribution, data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f2.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f2.py"
 MALE_DOMINATED = ["surgeon", "composer"]
 FILLER = [f"word{i}" for i in range(20)]
 

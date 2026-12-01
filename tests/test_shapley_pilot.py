@@ -8,7 +8,7 @@ from fakes import BagOfWords, Hashed
 
 from hiring_bias_xai import data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "shapley_pilot.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_pilot.py"
 
 
 def _load_script():

@@ -106,7 +106,7 @@ def _glossary():
 
 def _corpus():
     paths = [ROOT / name for name in WRITTEN if name != "GLOSSARY.md"]
-    paths += sorted((ROOT / "src").rglob("*.py")) + sorted((ROOT / "scripts").glob("*.py"))
+    paths += sorted((ROOT / "src").rglob("*.py")) + sorted((ROOT / "scripts").rglob("*.py"))
     return "\n".join(p.read_text(encoding="utf-8").lower() for p in paths)
 
 
@@ -176,9 +176,10 @@ def test_how_to_run_gives_a_time_or_not_recorded_for_every_step():
     for row in rows:
         cells = [cell.strip() for cell in row.strip("|").split("|")]
         assert len(cells) == 3 and cells[2], row
-    commands = set(re.findall(r"`scripts/(\w+\.py)", section))
-    checks = {"check_deuteranopia.py", "check_docs.py"}
-    assert commands == {p.name for p in (ROOT / "scripts").glob("*.py")} - checks
+    commands = set(re.findall(r"`scripts/(\w+/\w+\.py)", section))
+    scripts = ROOT / "scripts"
+    expected = {p.relative_to(scripts).as_posix() for p in scripts.rglob("*.py")}
+    assert commands == {path for path in expected if not path.startswith("checks/")}
 
 
 def test_the_readme_cites_the_data_the_model_the_name_lists_and_the_llm():
@@ -452,7 +453,7 @@ def test_the_readme_defines_rms_and_tpr_once_under_the_results_table():
 def test_the_readme_layout_lists_the_report_and_the_prompts_and_the_run_note_is_there():
     layout = _readme_section("Repository layout")
     assert "report/" in layout and "prompts/" in layout
-    assert "uv run python scripts/<name>.py" in _readme_section("How to run")
+    assert "uv run python scripts/<stage>/<name>.py" in _readme_section("How to run")
 
 
 def test_the_results_page_alt_texts_describe_the_simplified_figures():

@@ -9,7 +9,7 @@ import torch
 from hiring_bias_xai import data
 from hiring_bias_xai.models import DebertaModel
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train_deberta.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train" / "train_deberta.py"
 
 # Two easy occupations: every nurse bio says "alpha" and every surgeon bio "gamma".
 WORDS = {"nurse": "alpha alpha alpha", "surgeon": "gamma gamma gamma"}

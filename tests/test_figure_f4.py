@@ -14,7 +14,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f4.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f4.py"
 
 
 def _load_script():
@@ -53,7 +53,8 @@ def _row(screener, occupation, subset, condition, rate):
 
 @pytest.fixture
 def table():
-    """A csv as `scripts/counterfactual_gender.py` writes it, with rows the figure must ignore:
+    """A csv as `scripts/explain/counterfactual_gender.py` writes it, with rows the figure must
+    ignore:
     the baseline model and the unflagged subset."""
     rows = []
     for occupation, swap, removal in RATES:

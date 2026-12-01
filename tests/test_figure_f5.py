@@ -17,7 +17,7 @@ import pytest
 
 from hiring_bias_xai import plotting
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figure_f5.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f5.py"
 
 
 def _load_script():
@@ -39,7 +39,7 @@ DROPS = {"morf": [0.0, 4.0, 8.0], "random": [0.0, 1.0, 2.0], "lerf": [0.0, -0.5,
 
 @pytest.fixture
 def curves():
-    """A csv as `scripts/deletion_curves.py` writes it: the main model's three curves, and a
+    """A csv as `scripts/explain/deletion_curves.py` writes it: the main model's three curves, and a
     baseline model's curve the figure must ignore."""
     rows = []
     for screener, scale in (("deberta", 1.0), ("baseline", 100.0)):

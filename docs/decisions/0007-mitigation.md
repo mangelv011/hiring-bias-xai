@@ -1,6 +1,6 @@
 # 0007. Mitigation: scrubbed retraining and proxy-word masking
 
-Status: accepted. The first rule and the expected outcomes were written before any list was produced and before any condition was evaluated. The proxy rule was corrected once, after seeing the first list and before any evaluation (see the note of 2026-11-20). Implemented in `scripts/train_scrubbed.py`, `src/hiring_bias_xai/proxy_words.py`, `scripts/proxy_words.py`, `scripts/mitigation.py` and `scripts/figure_f7.py`; `fairness.paired_difference` gives the paired changes.
+Status: accepted. The first rule and the expected outcomes were written before any list was produced and before any condition was evaluated. The proxy rule was corrected once, after seeing the first list and before any evaluation (see the note of 2026-11-20). Implemented in `scripts/mitigation/train_scrubbed.py`, `src/hiring_bias_xai/proxy_words.py`, `scripts/mitigation/proxy_words.py`, `scripts/mitigation/mitigation.py` and `scripts/figures/figure_f7.py`; `fairness.paired_difference` gives the paired changes.
 
 ## Context
 
@@ -50,7 +50,7 @@ Five conditions, one per row of F7:
 - (d) scrubbed model, scrubbed test
 - (e) original model, raw test with the proxy words deleted
 
-Every condition is scored on the same bios: the test split minus the showcase subset, so the five are comparable. (a) to (d) are also reported on the full test split, for continuity with the earlier tables. Per condition: macro-F1, accuracy, RMS TPR gap with the permutation null (gender shuffled within occupation, 1,000 shuffles, as in `scripts/gap_statistics.py`), and the TPR gap of each showcase occupation, all with 95% bootstrap intervals (`fairness.evaluate`).
+Every condition is scored on the same bios: the test split minus the showcase subset, so the five are comparable. (a) to (d) are also reported on the full test split, for continuity with the earlier tables. Per condition: macro-F1, accuracy, RMS TPR gap with the permutation null (gender shuffled within occupation, 1,000 shuffles, as in `scripts/explain/gap_statistics.py`), and the TPR gap of each showcase occupation, all with 95% bootstrap intervals (`fairness.evaluate`).
 
 Each condition also gets its change from (a) with a 95% interval from `fairness.paired_difference`: both conditions are scored on the same resampled bios, so the interval is that of the difference and is much narrower than the two intervals of the conditions side by side.
 

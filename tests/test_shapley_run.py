@@ -10,7 +10,7 @@ from fakes import Hashed
 
 from hiring_bias_xai import attribution, data
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "shapley_run.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_run.py"
 
 BIOS = [
     ("test-0", "alpha beta gamma delta", "nurse"),

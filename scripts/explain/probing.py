@@ -1,6 +1,6 @@
 """Can gender be read from scrubbed bios, and from which layer? Linear probes on mean-pooled states.
 
-Run `scripts/probing_features.py` for both models first. Then run this script once per part
+Run `scripts/explain/probing_features.py` for both models first. Then run this script once per part
 (`pretrained`, `deberta`, `references`; each takes under 9 minutes on the laptop CPU). The last
 part to finish writes `results/probing.csv` and `results/probing.json` from all three.
 

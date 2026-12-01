@@ -3,7 +3,8 @@
 The score of a text is the log-odds of one occupation against all the others, computed from the
 logits (`models.log_odds`). A word's value is its marginal effect on that score, averaged over
 random orders in which the words of the bio are added to an empty bio. There is no reference bio:
-what "absent" means is the `removal`, and the pilot in `scripts/shapley_pilot.py` measures which
+what "absent" means is the `removal`, and the pilot in `scripts/explain/shapley_pilot.py`
+measures which
 one disturbs the model less.
 
 - Words are the whitespace-separated tokens of the bio. A word is removed from the text, so all
