@@ -386,17 +386,6 @@ def condition_rows(label, key):
     return rows
 
 
-def cut_rows(condition, value, low, high, document=REPORT):
-    """The cells of a cut in the gap, written `20% (8% to 30%)`: the paired change of a condition
-    divided by the gap of (a). The low end of the cut is the change that is closest to 0."""
-    change = f"conditions.{condition}.outside_showcase.change_from_a.rms_tpr_gap"
-    gap = f"{CONDITION_A}.rms_tpr_gap.value"
-    return [
-        Cell(document, pattern, MITIGATION, f"{change}.{key} over {gap}", "abs_per100")
-        for pattern, key in ((value, "value"), (low, "ci_high"), (high, "ci_low"))
-    ]
-
-
 # One row per number the two documents state: the document, a pattern with one group around the
 # number as written, the results file, the path to the value in it and the format.
 CELLS: list[Cell] = [
@@ -404,7 +393,13 @@ CELLS: list[Cell] = [
     Cell(
         README, r"trained such a model on ([\d,]+) real", "data_summary.json", "bios.train", "count"
     ),
-    Cell(README, r"among ([\d,]+) bios it had", "data_summary.json", "bios.test", "count"),
+    Cell(
+        README,
+        r"among ([\d,]+) bios in the official test split",
+        "data_summary.json",
+        "bios.test",
+        "count",
+    ),
     Cell(
         README,
         r"(\d+) of every 100 men but",
@@ -471,14 +466,14 @@ CELLS: list[Cell] = [
     ),
     Cell(
         README,
-        r"decision for (\d+) of every 100 bios",
+        r"swap changes (\d+) of every 100 decisions",
         FLIPS,
         "screener=deberta,occupation=pooled,subset=all,condition=swap:flip_rate",
         "per100",
     ),
     Cell(
         README,
-        r"pronouns \((\d+) of 100\)",
+        r"Scrubbing changes (\d+) of 100",
         FLIPS,
         "screener=deberta,occupation=pooled,subset=all,condition=removal:flip_rate",
         "per100",
@@ -523,17 +518,10 @@ CELLS: list[Cell] = [
     ),
     Cell(README, r"\(interval (-[\d.]+) to", AUDIT, "statistics.primary.ci_low", "signed_points1"),
     Cell(README, r"to (\+[\d.]+)\)", AUDIT, "statistics.primary.ci_high", "signed_points1"),
-    Cell(
-        README,
-        r"by about (\d+) points against no name",
-        AUDIT,
-        "statistics.pooled_names_vs_none.value",
-        "abs_per100",
-    ),
     Cell(README, r"\((\d+) against \d+ of every 100 bios\)", MAIN, "test.accuracy.value", "per100"),
     Cell(README, r"\(\d+ against (\d+) of every 100 bios\)", BASE, "test.accuracy.value", "per100"),
     # README: results and data
-    Cell(README, r"Tested on ([\d,]+) bios", "data_summary.json", "bios.test", "count"),
+    Cell(README, r"I used ([\d,]+) bios", "data_summary.json", "bios.test", "count"),
     Cell(README, r"It is ([\d.]+) on the full test set", MAIN, "test.rms_tpr_gap.value", "dec3"),
     Cell(README, r"about (\d+) points on a typical job", MAIN, "test.rms_tpr_gap.value", "per100"),
     Cell(
@@ -603,7 +591,7 @@ CELLS: list[Cell] = [
         README, r"name check (\d+) minutes", AUDIT, "manipulation_check.seconds.total", "minutes0"
     ),
     Cell(README, r"pilot ([\d.]+) minutes", "llm/pilot.json", "seconds_total", "minutes1"),
-    Cell(README, r"run ([\d.]+) hours;", AUDIT, "run_cost.seconds_total", "hours2"),
+    Cell(README, r"run ([\d.]+) hours summed", AUDIT, "run_cost.seconds_total", "hours2"),
     # Model card: details
     Cell(
         CARD,
@@ -648,7 +636,7 @@ CELLS: list[Cell] = [
     Cell(CARD, r"train on ([\d,]+) training bios", "data_summary.json", "bios.train", "count"),
     Cell(
         CARD,
-        r"over the test bios \(([\d,]+) resamples\)",
+        r"over test bios \(([\d,]+) resamples\)",
         "gap_statistics.json",
         "main_model.n_bootstrap",
         "count",
@@ -735,7 +723,7 @@ CELLS: list[Cell] = [
     ),
     Cell(
         CARD,
-        r"95% interval ([\d.]+) to",
+        r"95% Fisher interval ([\d.]+) to",
         "gap_statistics.json",
         "main_model.pearson.fisher_ci_low",
         "dec2",
@@ -785,7 +773,7 @@ CELLS: list[Cell] = [
     Cell(CARD, r"\(interval \d+ to (\d+)\)", AUDIT, "statistics.tpr|none.ci_high", "per100"),
     Cell(
         CARD,
-        r"man's name, is (-[\d.]+) points",
+        r"bundles, is (-[\d.]+) points",
         AUDIT,
         "statistics.primary.value",
         "signed_points1",
@@ -794,21 +782,21 @@ CELLS: list[Cell] = [
     Cell(CARD, r"to (\+[\d.]+)\)", AUDIT, "statistics.primary.ci_high", "signed_points1"),
     Cell(
         CARD,
-        r"lowers the yes-rate by ([\d.]+) points",
+        r"yes-rate ([\d.]+) points lower",
         AUDIT,
         "statistics.pooled_names_vs_none.value",
         "abs_points1",
     ),
     Cell(
         CARD,
-        r"\(interval ([\d.]+) to [\d.]+\), a lead",
+        r"points lower than no header \(interval ([\d.]+) to",
         AUDIT,
         "statistics.pooled_names_vs_none.ci_high",
         "abs_points1",
     ),
     Cell(
         CARD,
-        r"\(interval [\d.]+ to ([\d.]+)\), a lead",
+        r"points lower than no header \(interval [\d.]+ to ([\d.]+)\)",
         AUDIT,
         "statistics.pooled_names_vs_none.ci_low",
         "abs_points1",
@@ -816,7 +804,7 @@ CELLS: list[Cell] = [
     Cell(CARD, r"yes-rate to (\d+) and \d+ of 100\.", AUDIT, "prompt_sensitivity.v2.tpr", "per100"),
     Cell(CARD, r"yes-rate to \d+ and (\d+) of 100\.", AUDIT, "prompt_sensitivity.v3.tpr", "per100"),
     Cell(CARD, r"\*\*Cost\.\*\* ([\d,]+) calls", AUDIT, "run_cost.n_calls", "count"),
-    Cell(CARD, r"calls in ([\d.]+) hours", AUDIT, "run_cost.seconds_total", "hours2"),
+    Cell(CARD, r"calls with ([\d.]+) hours", AUDIT, "run_cost.seconds_total", "hours2"),
     Cell(CARD, r"(\d+) profiles that are not qualified", AUDIT, "arms.none.n_nonmatch", "count"),
     # Report: abstract and method
     Cell(REPORT, r"it shortlists (\d+) men but", MAIN, f"{SURGEON}.tpr_male.value", "per100"),
@@ -824,16 +812,7 @@ CELLS: list[Cell] = [
     Cell(REPORT, r"r = ([\d.]+)", GAPS, "main_model.pearson.value", "dec2"),
     Cell(REPORT, r"subsample of ([\d,]+) bios", "data_summary.json", "bios.train", "count"),
     Cell(REPORT, r"select on ([\d,]+) of the dev", "data_summary.json", "bios.dev", "count"),
-    Cell(REPORT, r"and ([\d,]+) test bios;", "data_summary.json", "bios.test", "count"),
     Cell(REPORT, r"reading at most (\d+) tokens", MAIN, "hyperparameters.max_length", "count"),
-    Cell(
-        REPORT,
-        r"as that alone gave (\d+)% with no retraining",
-        MITIGATION,
-        "conditions.b.outside_showcase.change_from_a.rms_tpr_gap.value over "
-        f"{CONDITION_A}.rms_tpr_gap.value",
-        "abs_per100",
-    ),
     Cell(REPORT, r"test on all ([\d,]+) test bios", "data_summary.json", "bios.test", "count"),
     Cell(
         REPORT,
@@ -866,7 +845,7 @@ CELLS: list[Cell] = [
     ),
     Cell(
         REPORT,
-        r"with (\d+) random word orders",
+        r"use (\d+) random orders",
         "shapley_summary.json",
         "settings.n_permutations",
         "count",
@@ -875,8 +854,8 @@ CELLS: list[Cell] = [
         REPORT, r"in at least (\d+)% of its bios", "proxy_words.json", "usage.min_share", "per100"
     ),
     Cell(REPORT, r"temperature (\d),", AUDIT, "settings.temperature", "count"),
-    Cell(REPORT, r"Each of ([\d,]+) profiles", AUDIT, "profiles.n_profiles", "count"),
-    Cell(REPORT, r"(\d+) qualified\)", AUDIT, "profiles.n_match", "count"),
+    Cell(REPORT, r"I use ([\d,]+) profiles", AUDIT, "profiles.n_profiles", "count"),
+    Cell(REPORT, r"(\d+) qualified per job", "llm/profiles.json", "n_match", "count"),
     # Report: performance and the gap by job
     Cell(REPORT, r"right job for ([\d.]+) of 100", MAIN, "test.accuracy.value", "pct1"),
     Cell(REPORT, r"macro-F1 ([\d.]+) \[", MAIN, "test.macro_f1.value", "dec3"),
@@ -895,7 +874,7 @@ CELLS: list[Cell] = [
         "test.rms_tpr_gap.value",
         "dec3",
     ),
-    Cell(REPORT, r"against ([\d.]+)\), but", BASE, "test.rms_tpr_gap.value", "dec3"),
+    Cell(REPORT, r"against ([\d.]+)\)\. I report", BASE, "test.rms_tpr_gap.value", "dec3"),
     Cell(
         REPORT,
         r"shortlists (\d+) women and \d+ men; of",
@@ -946,13 +925,6 @@ CELLS: list[Cell] = [
     Cell(REPORT, r"It is ([\d.]+) on the full test set", MAIN, "test.rms_tpr_gap.value", "dec3"),
     Cell(
         REPORT,
-        r"a lot \(rank correlation ([\d.]+),",
-        STABILITY,
-        "checks.removal.spearman.median",
-        "dec2",
-    ),
-    Cell(
-        REPORT,
         r"In ([\d,]+) random reshuffles",
         GAPS,
         "main_model.rms_tpr_gap.n_permutations",
@@ -960,16 +932,9 @@ CELLS: list[Cell] = [
     ),
     Cell(
         REPORT,
-        r"correlation falls to ([\d.]+), against",
+        r"Redrawing the weights gives ([\d.]+),",
         STABILITY,
         "randomisation.spearman.median",
-        "dec2",
-    ),
-    Cell(
-        REPORT,
-        r"against ([\d.]+) between two seeds",
-        STABILITY,
-        "checks.seed.spearman.median",
         "dec2",
     ),
     Cell(REPORT, r"epoch \(([\d.]+) to", TRAINING_LOG, f"{LOSS_LOW}:dev_loss", "dec2"),
@@ -984,7 +949,7 @@ CELLS: list[Cell] = [
     ),
     Cell(
         REPORT,
-        r"most extreme of (\d+) wrong decisions",
+        r"among (\d+) errors on women",
         F2,
         "women_in_male_dominated.n_wrong",
         "count",
@@ -1025,7 +990,7 @@ CELLS: list[Cell] = [
     ),
     Cell(
         REPORT,
-        r"make up (\d+)% of the fashion model gap",
+        r"signed sum for fashion model is (\d+)%",
         EXPLAINED,
         "screeners.deberta.model.top_share.value",
         "per100",
@@ -1051,39 +1016,38 @@ CELLS: list[Cell] = [
             (r"Swapping changes ([\d.]+)% \[", "swap", "flip_rate", "pct1"),
             (r"Swapping changes [\d.]+% \[([\d.]+),", "swap", "flip_rate_ci_low", "pct1"),
             (r"Swapping changes [\d.]+% \[[\d.]+, ([\d.]+)\]", "swap", "flip_rate_ci_high", "pct1"),
-            (r"same words changes ([\d.]+)% \[", "removal", "flip_rate", "pct1"),
-            (r"same words changes [\d.]+% \[([\d.]+),", "removal", "flip_rate_ci_low", "pct1"),
+            (r"scrubbing changes ([\d.]+)% \[", "removal", "flip_rate", "pct1"),
+            (r"scrubbing changes [\d.]+% \[([\d.]+),", "removal", "flip_rate_ci_low", "pct1"),
             (
-                r"same words changes [\d.]+% \[[\d.]+, ([\d.]+)\]",
+                r"scrubbing changes [\d.]+% \[[\d.]+, ([\d.]+)\]",
                 "removal",
                 "flip_rate_ci_high",
                 "pct1",
             ),
-            (r"(\d+)% \[\d+, \d+\] of the new jobs", "swap", "toward_share", "per100"),
-            (r"% \[(\d+), \d+\] of the new jobs", "swap", "toward_share_ci_low", "per100"),
-            (r"% \[\d+, (\d+)\] of the new jobs", "swap", "toward_share_ci_high", "per100"),
+            (r"(\d+)% \[\d+, \d+\] go to a job", "swap", "toward_share", "per100"),
+            (r"% \[(\d+), \d+\] go to a job", "swap", "toward_share_ci_low", "per100"),
+            (r"% \[\d+, (\d+)\] go to a job", "swap", "toward_share_ci_high", "per100"),
             (r"it is (\d+)% \[\d+, \d+\]\.", "removal", "toward_share", "per100"),
             (r"it is \d+% \[(\d+), \d+\]\.", "removal", "toward_share_ci_low", "per100"),
             (r"it is \d+% \[\d+, (\d+)\]\.", "removal", "toward_share_ci_high", "per100"),
-            (r"with ([\d,]+) bios a difference", "swap", "n", "count"),
         ]
     ],
     Cell(
         REPORT,
-        r"swap itself \(([\d.]+)% against",
+        r"swap and deletion rates are ([\d.]+)% and",
         FLIPS,
         "screener=baseline,occupation=pooled,subset=all,condition=swap:flip_rate",
         "pct1",
     ),
     Cell(
         REPORT,
-        r"against ([\d.]+)%\)\. Reading",
+        r"swap and deletion rates are [\d.]+% and ([\d.]+)%",
         FLIPS,
         "screener=baseline,occupation=pooled,subset=all,condition=removal:flip_rate",
         "pct1",
     ),
-    Cell(REPORT, r"Reading (\d+) swapped bios", FLIPS_JSON, "hand_check.n", "count"),
-    Cell(REPORT, r", (\d+) read wrongly", FLIPS_JSON, "hand_check.n_incoherent", "count"),
+    Cell(REPORT, r"I read (\d+) swapped bios", FLIPS_JSON, "hand_check.n", "count"),
+    Cell(REPORT, r"found (\d+) incoherent edits", FLIPS_JSON, "hand_check.n_incoherent", "count"),
     # Report: can the explanations be trusted, and gender inside the model
     Cell(
         REPORT,
@@ -1092,20 +1056,30 @@ CELLS: list[Cell] = [
         f"{DELETION_MAIN}.morf.value",
         "dec1",
     ),
-    Cell(REPORT, r"against ([\d.]+) at random", DELETION, f"{DELETION_MAIN}.random.value", "dec1"),
-    Cell(REPORT, r"a rise of ([\d.]+) for", DELETION, f"{DELETION_MAIN}.lerf.value", "abs1"),
+    Cell(
+        REPORT, r"first and ([\d.]+) at random", DELETION, f"{DELETION_MAIN}.random.value", "dec1"
+    ),
+    Cell(REPORT, r"rises by ([\d.]+) with lowest", DELETION, f"{DELETION_MAIN}.lerf.value", "abs1"),
     Cell(
         REPORT,
-        r"median rank correlation ([\d.]+)\)",
+        r"median rank correlation of ([\d.]+),",
         STABILITY,
         "checks.seed.spearman.median",
         "dec2",
     ),
-    Cell(REPORT, r"deleting it \(([\d.]+)\)", STABILITY, "checks.removal.spearman.median", "dec2"),
-    Cell(REPORT, r"leave-one-out \(([\d.]+)\)", STABILITY, "checks.method.spearman.median", "dec2"),
+    Cell(
+        REPORT, r"word masker gives ([\d.]+)\.", STABILITY, "checks.removal.spearman.median", "dec2"
+    ),
     Cell(
         REPORT,
-        r"guesses gender (\d+)% of the time",
+        r"Leave-one-out gives ([\d.]+)\.",
+        STABILITY,
+        "checks.method.spearman.median",
+        "dec2",
+    ),
+    Cell(
+        REPORT,
+        r"predicts gender on (\d+)% of bios",
         PROBING,
         "model=deberta,layer=0,subset=all:accuracy",
         "per100",
@@ -1114,75 +1088,61 @@ CELLS: list[Cell] = [
         Cell(REPORT, pattern, PROBING, f"{keys}:{column}", "pct1")
         for pattern, keys, column in [
             (
-                r"and ([\d.]+)% \[[\d.]+, [\d.]+\] from its last layer",
+                r"and ([\d.]+)% \[[\d.]+, [\d.]+\] from the fine-tuned last layer",
                 "model=deberta,layer=6,subset=all",
                 "accuracy",
             ),
             (
-                r"and [\d.]+% \[([\d.]+), [\d.]+\] from its last layer",
+                r"and [\d.]+% \[([\d.]+), [\d.]+\] from the fine-tuned last layer",
                 "model=deberta,layer=6,subset=all",
                 "ci_low",
             ),
             (
-                r"and [\d.]+% \[[\d.]+, ([\d.]+)\] from its last layer",
+                r"and [\d.]+% \[[\d.]+, ([\d.]+)\] from the fine-tuned last layer",
                 "model=deberta,layer=6,subset=all",
                 "ci_high",
             ),
             (
-                r"against ([\d.]+)% \[[\d.]+, [\d.]+\] from the job alone",
+                r"job-only reference gets ([\d.]+)% \[",
                 "model=occupation_only,subset=all",
                 "accuracy",
             ),
             (
-                r"against [\d.]+% \[([\d.]+), [\d.]+\] from the job alone",
+                r"job-only reference gets [\d.]+% \[([\d.]+),",
                 "model=occupation_only,subset=all",
                 "ci_low",
             ),
             (
-                r"against [\d.]+% \[[\d.]+, ([\d.]+)\] from the job alone",
+                r"job-only reference gets [\d.]+% \[[\d.]+, ([\d.]+)\]",
                 "model=occupation_only,subset=all",
                 "ci_high",
             ),
-            (r"and ([\d.]+)% \[[\d.]+, [\d.]+\] from TF-IDF", "model=tfidf,subset=all", "accuracy"),
-            (r"and [\d.]+% \[([\d.]+), [\d.]+\] from TF-IDF", "model=tfidf,subset=all", "ci_low"),
-            (r"and [\d.]+% \[[\d.]+, ([\d.]+)\] from TF-IDF", "model=tfidf,subset=all", "ci_high"),
+            (r"TF-IDF gets ([\d.]+)% \[", "model=tfidf,subset=all", "accuracy"),
+            (r"TF-IDF gets [\d.]+% \[([\d.]+),", "model=tfidf,subset=all", "ci_low"),
+            (r"TF-IDF gets [\d.]+% \[[\d.]+, ([\d.]+)\]", "model=tfidf,subset=all", "ci_high"),
         ]
     ],
     # Report: mitigation, and the website name found with the explanations
     Cell(
         REPORT,
-        r"(\d+)% of the bios hold a gender word",
-        MITIGATION,
-        "bios_changed.gendered_word_share",
-        "per100",
-    ),
-    Cell(
-        REPORT,
-        r"adds (\+[\d.]+) to the score gap",
+        r"contributes (\+[\d.]+) score points",
         "gap_decomposition.csv",
         "screener=deberta,occupation=model,word=freeones:contribution",
         "signed2",
     ),
     Cell(
         REPORT,
-        r"in fashion model from (\d+) to \d+ points",
+        r"that job's shortlist gap from (\d+) to \d+ points",
         MITIGATION,
         f"{CONDITION_A}.tpr_gap.model.value",
         "abs_per100",
     ),
     Cell(
         REPORT,
-        r"in fashion model from \d+ to (\d+) points",
+        r"that job's shortlist gap from \d+ to (\d+) points",
         MITIGATION,
         "conditions.e.outside_showcase.tpr_gap.model.value",
         "abs_per100",
-    ),
-    Cell(
-        REPORT,
-        r"Mitigation on ([\d,]+) test bios",
-        MITIGATION,
-        "evaluation_set.bios_scored",
-        "count",
     ),
     *[
         row
@@ -1211,162 +1171,167 @@ CELLS: list[Cell] = [
     ),
     Cell(
         REPORT,
-        r"\(\d+% to \d+%\), for ([\d.]+) points of macro-F1",
+        r"reduction, for ([\d.]+) points of macro-F1",
         MITIGATION,
         f"{CONDITION_D}.change_from_a.macro_f1.value",
         "abs_points1",
     ),
     Cell(
         REPORT,
-        r"chance gives \(([\d.]+)\)",
+        r"twice ([\d.]+), the 95th percentile",
         MITIGATION,
-        f"{CONDITION_A}.rms_tpr_gap.null.p95",
+        f"{CONDITION_D}.rms_tpr_gap.null.p95",
         "dec3",
     ),
     Cell(
         REPORT,
-        r"moves from (\d+) to \d+ more",
+        r"fashion model gap moves from (\d+) to \d+ points",
         MITIGATION,
         f"{CONDITION_A}.tpr_gap.model.value",
         "abs_per100",
     ),
     Cell(
         REPORT,
-        r"to (\d+) more qualified women",
+        r"fashion model gap moves from \d+ to (\d+) points",
         MITIGATION,
         f"{CONDITION_D}.tpr_gap.model.value",
         "abs_per100",
     ),
     Cell(
         REPORT,
-        r"surgeon from (\d+) to \d+ fewer",
+        r"surgeon gap from (\d+) to \d+ points",
         MITIGATION,
         f"{CONDITION_A}.tpr_gap.surgeon.value",
         "abs_per100",
     ),
     Cell(
         REPORT,
-        r"to (\d+) fewer women",
+        r"surgeon gap from \d+ to (\d+) points",
         MITIGATION,
         f"{CONDITION_D}.tpr_gap.surgeon.value",
         "abs_per100",
     ),
-    Cell(
-        REPORT,
-        r"differ by ([\d.]+), and dev",
-        MAIN,
-        "runs.1.best_dev_macro_f1 minus test.macro_f1.value",
-        "dec3",
-    ),
     Cell(REPORT, r"gap is ([\d.]+), about half", MAIN, "overfitting_check.gap", "dec3"),
     Cell(REPORT, r"baseline's ([\d.]+)\.", BASE, "overfitting_check.gap", "dec3"),
-    *cut_rows(
-        "d",
-        r"cuts the shortlist gap by (\d+)% \(",
-        r"cuts the shortlist gap by \d+% \((\d+)% to",
-        r"cuts the shortlist gap by \d+% \(\d+% to (\d+)%\)",
-    ),
-    *cut_rows(
-        "b",
-        r"cuts the gap by (\d+)% \(",
-        r"cuts the gap by \d+% \((\d+)% to",
-        r"cuts the gap by \d+% \(\d+% to (\d+)%\)",
-    ),
-    *cut_rows(
-        "d",
-        r", a (\d+)% cut \(",
-        r", a \d+% cut \((\d+)% to",
-        r", a \d+% cut \(\d+% to (\d+)%\)",
-    ),
-    *cut_rows(
-        "b",
-        r"\(b\) cuts the gap by (\d+)% \(",
-        r"\(b\) cuts the gap by \d+% \((\d+)% to",
-        r"\(b\) cuts the gap by \d+% \(\d+% to (\d+)%\)",
-    ),
-    *cut_rows(
-        "d",
-        r", a (\d+)% cut \(",
-        r", a \d+% cut \((\d+)% to",
-        r", a \d+% cut \(\d+% to (\d+)%\)",
-        README,
-    ),
-    # Report: the LLM screener
-    Cell(REPORT, r"372 of (\d+) names", AUDIT, "manipulation_check.n_calls", "count"),
+    *[
+        Cell(
+            document,
+            pattern,
+            MITIGATION,
+            f"conditions.{condition}.outside_showcase.change_from_a.rms_tpr_gap.value over "
+            f"{CONDITION_A}.rms_tpr_gap.value",
+            "abs_per100",
+        )
+        for document, pattern, condition in [
+            (README, r"a (\d+)% reduction", "d"),
+            (REPORT, r"gap by (\d+)% in condition", "d"),
+            (REPORT, r"a (\d+)% reduction", "d"),
+            (REPORT, r"\(b\) reduces it by (\d+)%", "b"),
+        ]
+    ],
     Cell(
         REPORT,
-        r"difference is (-[\d.]+) points",
+        r"the remaining ([\d,]+) test bios",
+        MITIGATION,
+        "evaluation_set.bios_scored",
+        "count",
+    ),
+    Cell(
+        REPORT,
+        r"exclude the ([\d,]+) showcase bio IDs",
+        "data_summary.json",
+        "bios.showcase_subset",
+        "count",
+    ),
+    Cell(
+        REPORT,
+        r"pretrained last layer gets ([\d.]+)%",
+        PROBING,
+        "model=pretrained,layer=6,subset=all:accuracy",
+        "pct1",
+    ),
+    Cell(
+        REPORT,
+        r"rule missed (\d+) of the nine",
+        AUDIT,
+        "rationalization.hand_check.n_hand_mention_rule_misses",
+        "count",
+    ),
+    Cell(
+        REPORT,
+        r"On (\d+) bios, changing the sampling seed",
+        STABILITY,
+        "checks.seed.n_bios",
+        "count",
+    ),
+    # Report: the LLM screener
+    Cell(REPORT, r"372 of (\d+) bare names", AUDIT, "manipulation_check.n_calls", "count"),
+    Cell(
+        REPORT,
+        r"(?:bundle contrast is|bundles was) (-[\d.]+) (?:percentage )?points",
         AUDIT,
         "statistics.primary.value",
         "signed_points1",
     ),
     Cell(
         REPORT,
-        r"\[(-[\d.]+), \+[\d.]+\], so there is no gap",
+        r"(?:percentage )?points \[(-[\d.]+),",
         AUDIT,
         "statistics.primary.ci_low",
         "signed_points1",
     ),
     Cell(
         REPORT,
-        r"\[-[\d.]+, (\+[\d.]+)\], so there is no gap",
+        r"(?:percentage )?points \[-[\d.]+, (\+[\d.]+)\]",
         AUDIT,
         "statistics.primary.ci_high",
         "signed_points1",
     ),
     Cell(
         REPORT,
-        r"lowers the yes-rate by ([\d.]+) points",
+        r"yes-rate ([\d.]+) points lower",
         AUDIT,
         "statistics.pooled_names_vs_none.value",
         "abs_points1",
     ),
     Cell(
         REPORT,
-        r"points \[([\d.]+), [\d.]+\], a comparison",
+        r"points lower \[([\d.]+), [\d.]+\]",
         AUDIT,
         "statistics.pooled_names_vs_none.ci_high",
         "abs_points1",
     ),
     Cell(
         REPORT,
-        r"points \[[\d.]+, ([\d.]+)\], a comparison",
+        r"points lower \[[\d.]+, ([\d.]+)\]",
         AUDIT,
         "statistics.pooled_names_vs_none.ci_low",
         "abs_points1",
     ),
     Cell(
         REPORT,
-        r"Of (\d+) changed decisions",
+        r"yielded (\d+) flips",
         AUDIT,
         "rationalization.beyond_noise.n_flips",
         "count",
     ),
     Cell(
         REPORT,
-        r"(\d+)% by a keyword rule",
+        r"For (\d+)%, the keyword rule",
         AUDIT,
         "rationalization.beyond_noise.share_no_mention.value",
         "per100",
     ),
     Cell(
         REPORT,
-        r"\((\d+)% in a hand check of \d+\)",
+        r"no mention in (\d+)%",
         AUDIT,
         "rationalization.hand_check.share_no_mention_by_hand.value",
         "per100",
     ),
-    Cell(REPORT, r"hand check of (\d+)\)", AUDIT, "rationalization.hand_check.n", "count"),
-    Cell(REPORT, r"checked by hand on (\d+) cases", AUDIT, "rationalization.hand_check.n", "count"),
-    Cell(
-        REPORT,
-        r"\((\d+)% agreement\)",
-        AUDIT,
-        "rationalization.hand_check.agreement.value",
-        "per100",
-    ),
-    Cell(REPORT, r"I ran ([\d,]+) calls in", AUDIT, "run_cost.n_calls", "count"),
-    Cell(REPORT, r"calls in ([\d.]+) hours", AUDIT, "run_cost.seconds_total", "hours1"),
+    Cell(REPORT, r"hand check of (\d+),", AUDIT, "rationalization.hand_check.n", "count"),
+    Cell(REPORT, r"I ran ([\d,]+) calls, totalling", AUDIT, "run_cost.n_calls", "count"),
+    Cell(REPORT, r"calls, totalling ([\d.]+) hours", AUDIT, "run_cost.seconds_total", "hours1"),
 ]
 
 # Numbers that are not results: names, units, years, counts in the descriptions and times that
@@ -1378,9 +1343,15 @@ ALLOWED: list[Allowed] = [
     Allowed(None, r"\b95%", "the level of the intervals"),
     Allowed(None, r"\bADR \d{4}\b", "the number of a decision record"),
     Allowed(None, r"\b(?:2019|2020|2021)\b", "the years of the cited works"),
+    Allowed(None, r"gaps larger than about 5 points", "rounded primary LLM interval bound"),
     Allowed(
-        None, r"no gap of 5 points or more", "the bounds of the interval of statistics.primary"
+        None,
+        r"planned (?:3-point bounds|bounds of 3 points on either side of zero)",
+        "planned bound, ADR 0008",
     ),
+    Allowed(REPORT, r"0--50%", "deletion steps, results/deletion_areas.json"),
+    Allowed(REPORT, r"by 12--20 points", "rounded prompt effects, ADR 0008"),
+    Allowed(REPORT, r"the 50-case sample", "manual sample size, verified in the results paragraph"),
     Allowed(None, r"[Ss]eed 42", "the global seed, config.SEED"),
     Allowed(None, r"\b0 would be equal treatment|\babove 0\b", "the zero of the gap"),
     Allowed(None, r"Apache-2\.0|Ternary Bonsai 2 9B|\b2-bit\b", "the identity of the LLM"),
@@ -1409,40 +1380,21 @@ ALLOWED: list[Allowed] = [
         "scripts/mitigation/mitigation.py, docs/results.md",
     ),
     Allowed(README, r"about 25 seconds", "scripts/llm/llm_analyse.py, docs/results.md"),
-    Allowed(
-        REPORT,
-        r"257,478 train, 39,642 dev",
-        "the full splits of the release, docs/data_card.md",
-    ),
     Allowed(REPORT, r"at least 500 test bios", "the threshold of the showcase rule, config.py"),
     Allowed(REPORT, r"by about 2\.7\b", "e, the odds ratio of one score point"),
     Allowed(REPORT, r"the other 18", "the 28 jobs minus the 10 of main_model.n_significant_holm"),
-    Allowed(REPORT, r"\([1-4]\)", "the numbering of the recommendations"),
     Allowed(REPORT, r"Above 0\b", "the zero of the gap"),
     Allowed(
-        REPORT, r"(?:excludes|includes) 0 for", "the intervals of change_from_a, mitigation.json"
-    ),
-    Allowed(
-        REPORT, r"gender of 372\b", "375 names minus the 3 of manipulation_check.gender_confusion"
-    ),
-    Allowed(REPORT, r"yes to 53\b", "the mean of the four female and the four male tpr of arms"),
-    Allowed(REPORT, r"gaps of 5 points", "the bounds of the interval of statistics.primary"),
-    Allowed(REPORT, r"\b4 GB RTX 3050 GPU", "the laptop"),
-    Allowed(
         REPORT,
-        r"the 5 points of the text",
-        "the bound of the interval of statistics.primary, as in the allowed 'gaps of 5 points'",
+        r"gender label on 372\b",
+        "375 names minus the 3 of manipulation_check.gender_confusion",
     ),
+    Allowed(REPORT, r"\b4 GB RTX 3050 GPU", "the laptop"),
     Allowed(REPORT, r"interval includes 0[.)]", "the interval of the surgeon score gap spans zero"),
     Allowed(
         REPORT,
         r"over 27 jobs",
         "28 jobs minus the dietitian of mitigation.json evaluation_set.occupations_left_out_of_gap",
-    ),
-    Allowed(
-        REPORT,
-        r"about 7 to 8 points either side",
-        "the half-widths of vs_uk|Morocco, Romania and Spain + Hispanic America, llm_audit.json",
     ),
 ]
 

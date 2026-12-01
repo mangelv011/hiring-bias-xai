@@ -27,7 +27,7 @@ DOT_COST, DOT_PAD_PX, LINE_PAD_PX = 50, 4, 2
 BAR_COST, FIT_COST, ZERO_COST = 10, 40, 5
 TAKEN_COST = OUTSIDE_COST = 1000
 EXAMPLES = ("surgeon", "nurse")  # familiar jobs whose labels carry their numbers per 100
-FINDING = "The more a job is held by one gender, the more the model favours that gender."
+FINDING = "Across jobs, shortlist gaps rise with women's training share."
 NO_LINK = "No clear link between who holds a job and whom the model favours."
 
 

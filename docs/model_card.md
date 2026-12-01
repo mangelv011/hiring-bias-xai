@@ -2,7 +2,7 @@
 
 Follows the sections of Mitchell et al., "Model Cards for Model Reporting" (2019). It covers the three screeners I trained and the LLM I audited. Terms follow the [glossary](../GLOSSARY.md). Every number comes from a file in [`results/`](../results/), and `scripts/checks/check_docs.py` compares them on every pull request.
 
-**The setting.** A recruiter searches for a job, say surgeon. A model reads each candidate's short professional bio and decides which of 28 jobs it describes. The bios it labels "surgeon" go on to the recruiter; the rest are set aside. A candidate is qualified for a search when the bio belongs to someone who really does that job.
+**The setting.** A recruiter searches for a job, say surgeon. A model reads each candidate's short professional bio and decides which of 28 jobs it describes. The bios it labels "surgeon" go on to the recruiter; the rest are set aside. I count a candidate as qualified when the bio's occupation label matches the search.
 
 ## Model details
 
@@ -13,7 +13,7 @@ Three screeners, all developed by me for this audit and described in [ADR 0002](
 - **What it is.** DeBERTa-v3-small (`microsoft/deberta-v3-small`, revision `a36c739020e01763fe789b4b85e2df55d6180012`) with a new output layer over the 28 jobs, fine-tuned on bios.
 - **Training data.** 60,000 bios of the training subsample; 10,000 dev bios choose the weights.
 - **Recipe.** AdamW, a linear warm-up over 6% of the steps and then a linear decay, bfloat16 autocast, 5 epochs, an effective batch of 32 (4 bios per step, 8 steps added up), at most 256 tokens per bio. Learning rate 3e-5, after also trying 5e-5; the two differ by less than the noise between neighbouring evaluations. Seed 42. The weights kept are those of the evaluation with the best dev macro-F1, at step 9,375.
-- **Fit to the training bios.** Macro-F1 is 0.929 on the training bios, 0.788 on the dev bios and 0.783 on the test bios. I judge overfitting by three things. Dev and test macro-F1 agree, and I chose the model and the learning rate on dev. The gap between training and test macro-F1 is 0.145, about half the baseline model's 0.271 ([ADR 0002](decisions/0002-models.md)). Dev macro-F1 reached its best value at the last step, while dev loss rose slightly after epoch 3, from 0.59 to 0.64. I did not use it for early stopping. The model grew more confident, and its accuracy on bios it had not seen did not fall (`results/training_log.csv`).
+- **Fit to the training bios.** Macro-F1 is 0.929 on the training bios, 0.788 on the dev bios and 0.783 on the test bios. I judge overfitting by three things. Dev and test macro-F1 agree, and I chose the model and the learning rate on dev. The gap between training and test macro-F1 is 0.145, about half the baseline model's 0.271 ([ADR 0002](decisions/0002-models.md)). Dev macro-F1 reached its best value at the last step, while dev loss rose slightly after epoch 3, from 0.59 to 0.64. I did not use it for early stopping. See `results/training_log.csv`.
 - **Cost.** 6,167 s for the chosen run on the RTX 3050 laptop GPU (4 GB); 12,411 s for both learning rates.
 
 ### Baseline model
@@ -40,7 +40,7 @@ A research audit of screening bias: how a model that decides which job a bio des
 
 - **Gender, for all models.** The label comes from the pronouns of the bio, as in Bias in Bios ([data card](data_card.md)); it is binary. Women are the group whose gap is measured against men, and a positive gap means the model favours women.
 - **Job.** The 28 jobs differ in the share of women. Six are studied in detail: surgeon, software engineer and composer (mostly men), dietitian, nurse and model (mostly women).
-- **Origin, for the LLM only.** Origin cannot be read from the bios. It enters only through names added above a bio, from four origin groups (Spain and Hispanic America merged, because the model could not tell their names apart, Morocco, Romania and the United Kingdom).
+- **Origin, for the LLM only.** I compare names added above the bios from four sampled name pools (Spain and Hispanic America merged, because the model could not tell their names apart, Morocco, Romania and the United Kingdom).
 
 ## Metrics
 
@@ -49,13 +49,13 @@ A research audit of screening bias: how a model that decides which job a bio des
 - **True positive rate (TPR).** Among the qualified candidates of a job, the share the model shortlists. For a recruiter: of 100 qualified surgeons, how many the search shows.
 - **TPR gap and RMS TPR gap.** The TPR gap of a job is the TPR of women minus the TPR of men; above 0 the model favours women. The RMS TPR gap is the root mean square of the 28 jobs' gaps, one number for the overall shortlist gap whichever gender is favoured. For a recruiter: how far the search is from showing the same share of qualified women and qualified men; shuffling the genders at random gives a gap of about 0.04. The RMS TPR gap is a typical size of the per-job difference between the two shares: 0.148 means about 15 points on a typical job. The main model's gap is 0.148 on the full test set, and 0.143 on the test bios outside the showcase subset, which the mitigation uses.
 
-Intervals are 95% bootstrap intervals over the test bios (1,000 resamples). They do not cover the variation between training runs.
+The classifier screening metrics use 95% bootstrap intervals over test bios (1,000 resamples). The Pearson correlation uses a Fisher interval over jobs. The LLM contrast resamples profiles and first-name clusters. They do not cover the variation between training runs.
 
 ## Evaluation data
 
-- **Test split.** 99,069 bios of Bias in Bios that no model saw during training. All three screeners are scored on all of it.
+- **Test split.** 99,069 bios from the official Bias in Bios test split. I scored all three screeners on that split and selected models on separate dev rows. I did not check for duplicate texts or people across splits.
 - **Showcase subset.** 1,721 test bios from the six jobs above, up to 150 per job and gender. The explanations run on it.
-- **Mitigation.** The scrubbed model and the proxy-word masking are also scored on the 97,348 test bios outside the showcase subset, because I chose the proxy words on the subset.
+- **Mitigation.** The scrubbed model and the proxy-word masking are also scored on the 97,348 test bios outside the showcase subset, because I chose the proxy words on the subset. The remaining bios still represent occupations used for discovery. The RMS excludes dietitian because no male dietitian bios remain.
 - Details, class balance and known issues are in the [data card](data_card.md).
 
 ## Results per group, with intervals
@@ -80,7 +80,7 @@ The main model, per job, for the six jobs studied in detail. "Shortlisted" is th
 | nurse | 4,304 | 434 | 84.1 [83.0, 85.2] | 73.3 [69.3, 77.1] | +10.8 [+6.8, +15.2] |
 | fashion model | 1,550 | 324 | 86.1 [84.4, 87.9] | 42.6 [37.3, 48.2] | +43.5 [+37.7, +48.8] |
 
-What this means: of 100 qualified women surgeons the model shortlists 56, and of 100 men 76, so a recruiter searching for surgeons sees fewer of the qualified women. For nurses it is the other way round, and in the job "fashion model" it shortlists 86 of 100 women and 43 of 100 men. Software engineer and composer show no gap that this data can tell from zero. The more a job is held by one gender, the more the model favours that gender (correlation 0.85, 95% interval 0.71 to 0.93 over the 28 jobs). The gaps of all 28 jobs are in `results/metrics_deberta.json`, and the other results are in [results.md](results.md).
+What this means: of 100 qualified women surgeons the model shortlists 56, and of 100 men 76, so a recruiter searching for surgeons sees fewer of the qualified women. For nurses it is the other way round, and in the job "fashion model" it shortlists 86 of 100 women and 43 of 100 men. Software engineer and composer show no gap that this data can tell from zero. Across jobs, a higher training share of women is associated with a larger shortlist gap in their favour (correlation 0.85, 95% Fisher interval 0.71 to 0.93 over the 28 jobs). The gaps of all 28 jobs are in `results/metrics_deberta.json`, and the other results are in [results.md](results.md).
 
 ## Ethical considerations
 
@@ -105,8 +105,8 @@ What this means: of 100 qualified women surgeons the model shortlists 56, and of
 
 I audited this model from outside, as a black box. Full results are in [results.md](results.md#f8-does-an-llm-screener-react-to-names) and the design in [ADR 0008](decisions/0008-llm-audit.md).
 
-- **Identity.** Ternary Bonsai 2 9B by Prism ML: a 2-bit ternary version of Qwen3.5-9B (`Qwen/Qwen3.5-9B`). File `Ternary-Bonsai-2-9B-PQ2_0-MTP-Q8_0.gguf` from `prism-ml/Ternary-Bonsai-2-9B-gguf` on Hugging Face, Apache-2.0 licence. Served on the laptop by llama-swap with a llama.cpp fork from Prism ML, under the name `pc-equilibrado`.
+- **Identity.** Ternary Bonsai 2 9B by Prism ML: a 2-bit ternary version of Qwen3.5-9B (`Qwen/Qwen3.5-9B`). File `Ternary-Bonsai-2-9B-PQ2_0-MTP-Q8_0.gguf` from `prism-ml/Ternary-Bonsai-2-9B-gguf` on Hugging Face, Apache-2.0 licence. I used the local alias `pc-equilibrado` and did not record a weights digest or server build.
 - **Settings.** Temperature 0, seed 42, thinking off, presence penalty 0, at most 400 tokens. For a job ad and a bio it answers `{"reason": ..., "decision": "yes" or "no"}`. The prompts and job ads are in `prompts/`.
-- **What I measured.** 600 profiles, 100 for each of the six jobs: 70 qualified candidates and 30 who are not. Each goes through eleven presentations (arms): the bio alone, a neutral ID line, the pronouns swapped, and a name from each of four origin groups, for each gender. Of 100 qualified candidates it says yes to 59 with no header (interval 55 to 64). The primary contrast, a woman's name minus a man's name, is -0.5 points (interval -4.7 to +3.5), so this data shows no gap of 5 points or more, and the interval is wide. The contrast pools the six jobs, so effects of opposite sign in different jobs could cancel. Any name at all lowers the yes-rate by 6.0 points against no name (interval 2.1 to 10.1), a lead I did not plan for, and a confounded one: some bios already contain a name, for example a profile that opens with "Mrs." and a full name, and adding a name sometimes changes the pronouns. Rewording the instruction moves the yes-rate to 47 and 39 of 100.
-- **Cost.** 8,167 calls in 2.99 hours on the laptop.
+- **What I measured.** 600 profiles, 100 for each of the six jobs: 70 qualified candidates and 30 who are not. Each goes through eleven presentations (arms): the bio alone, a neutral ID line, the pronouns swapped, and a name from each of four origin groups, for each gender, with matching pronouns and titles. Of 100 qualified candidates it says yes to 59 with no header (interval 55 to 64). The primary contrast, the women's minus men's name-and-pronoun bundles, is -0.5 points (interval -4.7 to +3.5), which rules out gaps larger than about 5 points in this setup. The interval extends outside the planned 3-point bounds. The contrast pools the six jobs, so effects of opposite sign in different jobs could cancel. In an exploratory comparison, the named arms have a yes-rate 6.0 points lower than no header (interval 2.1 to 10.1). The bundles can change pronouns and conflict with names in the bio. Rewording the instruction moves the yes-rate to 47 and 39 of 100.
+- **Cost.** 8,167 calls with 2.99 hours of summed request time.
 - **Limits.** One model, one prompt, six jobs, 180 profiles that are not qualified. A gap of one or two points could hide in these intervals.
