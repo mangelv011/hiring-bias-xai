@@ -15,8 +15,9 @@ from pathlib import Path
 
 import numpy as np
 
-from hiring_bias_xai import llm_audit, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
+from hiring_bias_xai.llm import llm_audit
 
 SURNAMES_PER_FIRST_NAME = 3
 

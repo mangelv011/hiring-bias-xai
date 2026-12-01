@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import llm_profiles
+from hiring_bias_xai.llm import llm_profiles
 
 GROUPS = {
     "Spain": {

@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "word_units.py"
 

@@ -27,8 +27,10 @@ import matplotlib.font_manager
 import numpy as np
 import pandas as pd
 
-from hiring_bias_xai import attribution, data, plotting, results
+from hiring_bias_xai import plotting, results
 from hiring_bias_xai.config import RESULTS_DIR
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
 
 SCREENER = "deberta"
 IDENTIFIER = re.compile(r"[0-9]{6,}")

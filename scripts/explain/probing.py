@@ -20,8 +20,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from hiring_bias_xai import counterfactual, data, first_names, probing, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED, artifacts_dir
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.explain import counterfactual, probing
 
 MODELS = ("pretrained", "deberta")
 PARTS = (*MODELS, "references")

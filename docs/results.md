@@ -12,7 +12,7 @@ This page explains every result of the audit: what I asked, what I found and wha
 
 **In short:** the main model is right more often than the baseline model, but it is not clearly fairer.
 
-I evaluated both models on 99,069 bios from the official test split. I did not check for duplicate texts or people across splits. The table uses 95% bootstrap intervals over bios (`src/hiring_bias_xai/fairness.py`).
+I evaluated both models on 99,069 bios from the official test split. I did not check for duplicate texts or people across splits. The table uses 95% bootstrap intervals over bios (`src/hiring_bias_xai/explain/fairness.py`).
 
 | Model | Right job, out of 100 bios | Macro-F1 | Shortlist gap (RMS TPR gap) |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Two questions. Removing the pronouns is the usual first fix, so is gender really
 
 ### Is gender still there? Probing
 
-Linear probing looks for a concept, here gender, in the model's activations, layer by layer. A probe is a simple classifier (logistic regression) that tries to guess gender from the model's representation of a bio at one layer. The bios have no pronouns or titles (`data.scrub`). Each probe learns from 10,000 training bios and is tested on the 1,721 showcase bios. It is run on the pretrained DeBERTa-v3-small (never fine-tuned) and on the main model, at the embeddings and after each of the six layers. Scripts: `scripts/explain/probing_features.py`, `scripts/explain/probing.py`. Intervals are 95% bootstrap intervals over bios.
+Linear probing looks for a concept, here gender, in the model's activations, layer by layer. A probe is a simple classifier (logistic regression) that tries to guess gender from the model's representation of a bio at one layer. The bios have no pronouns or titles (`data.bios.scrub`). Each probe learns from 10,000 training bios and is tested on the 1,721 showcase bios. It is run on the pretrained DeBERTa-v3-small (never fine-tuned) and on the main model, at the embeddings and after each of the six layers. Scripts: `scripts/explain/probing_features.py`, `scripts/explain/probing.py`. Intervals are 95% bootstrap intervals over bios.
 
 | Layer | Pretrained | Main model | Pretrained, no first name | Main model, no first name |
 |---|---|---|---|---|

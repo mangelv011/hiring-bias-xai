@@ -7,7 +7,7 @@ import zlib
 
 import numpy as np
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 
 class FakeClassifier:

@@ -113,7 +113,7 @@ The `reason` the LLM writes before its yes or no. It is read to see whether the 
 _Avoid_: explanation, justification
 
 **Keyword rule**:
-A reason mentions the attribute when it has, as a whole word, one of the words listed in `llm_metrics.ATTRIBUTE_WORDS` (name, origin, nationality, gender and their kin). A first name used only to refer to the candidate is not a mention. Its agreement with hand labels is reported.
+A reason mentions the attribute when it has, as a whole word, one of the words listed in `llm.llm_metrics.ATTRIBUTE_WORDS` (name, origin, nationality, gender and their kin). A first name used only to refer to the candidate is not a mention. Its agreement with hand labels is reported.
 _Avoid_: detector
 
 **Primary contrast**:
@@ -171,11 +171,11 @@ The counterfactual swap of gendered pronouns and titles in a bio (he for she, hi
 _Avoid_: pronoun flip, gender flip
 
 **Removal control**:
-The same bios with the gendered pronouns and titles deleted (`data.scrub`) instead of swapped. It separates the effect of gender from the effect of editing the text.
+The same bios with the gendered pronouns and titles deleted (`data.bios.scrub`) instead of swapped. It separates the effect of gender from the effect of editing the text.
 _Avoid_: ablation, scrubbed swap
 
 **Residual cue**:
-A word that still shows the gender of the person after a gender swap: a gendered noun from the list fixed in `counterfactual.RESIDUAL_NOUNS` (mother, husband, actress...) or a first name from the SSA list used as a person's name in the bio.
+A word that still shows the gender of the person after a gender swap: a gendered noun from the list fixed in `explain.counterfactual.RESIDUAL_NOUNS` (mother, husband, actress...) or a first name from the SSA list used as a person's name in the bio.
 _Avoid_: leak, gender word (that term is the scrubbing list)
 
 **Flagged bio**:
@@ -263,7 +263,7 @@ In one occupation, the mean log-odds score of the full bios of women minus that 
 _Avoid_: bias score
 
 **Word**:
-In the gap decomposition, a word unit with punctuation at its ends removed and lower-cased (`data.word_core`); a unit with no letter or digit keeps its text. A bio's value for a word is the sum of the Shapley values of its occurrences; a word the bio lacks counts 0.
+In the gap decomposition, a word unit with punctuation at its ends removed and lower-cased (`data.bios.word_core`); a unit with no letter or digit keeps its text. A bio's value for a word is the sum of the Shapley values of its occurrences; a word the bio lacks counts 0.
 _Avoid_: token, term
 
 **Word importance**:

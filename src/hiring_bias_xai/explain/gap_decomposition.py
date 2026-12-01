@@ -16,10 +16,10 @@ from typing import NamedTuple
 import numpy as np
 import pandas as pd
 
-from hiring_bias_xai import data
-from hiring_bias_xai.attribution import Attribution
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.models import log_odds
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain.attribution import Attribution
+from hiring_bias_xai.train.models import log_odds
 
 MIN_BIOS = 20
 TOP = 10

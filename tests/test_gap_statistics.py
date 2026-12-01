@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy import stats
 
-from hiring_bias_xai import fairness, gap_statistics
+from hiring_bias_xai.explain import fairness, gap_statistics
 
 
 def test_fisher_ci_of_r_half_with_28_points():

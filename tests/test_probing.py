@@ -7,7 +7,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from hiring_bias_xai import probing
+from hiring_bias_xai.explain import probing
 
 
 def test_shuffle_within_keeps_every_groups_labels_and_moves_them_inside_the_group():

@@ -12,9 +12,9 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from hiring_bias_xai import data
 from hiring_bias_xai.config import RESULTS_DIR
-from hiring_bias_xai.training import (
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.training import (
     ACCUMULATION,
     BATCH_SIZE,
     EPOCHS,

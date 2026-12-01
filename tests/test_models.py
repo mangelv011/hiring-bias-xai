@@ -1,4 +1,5 @@
 import inspect
+import pickle
 import random
 import warnings
 
@@ -6,8 +7,8 @@ import numpy as np
 import pytest
 from sklearn.exceptions import ConvergenceWarning
 
-from hiring_bias_xai import data
-from hiring_bias_xai.models import BaselineModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.models import BaselineModel
 
 # Occupation names and their columns in data.OCCUPATIONS: nurse 13, surgeon 25.
 NURSE, SURGEON = "nurse", "surgeon"
@@ -81,11 +82,22 @@ def test_a_saved_model_loads_back_from_the_artifacts_directory(monkeypatch, tmp_
     monkeypatch.setenv("HBX_ARTIFACTS", str(tmp_path))
     model = _fitted(C=3.0, min_df=1)
     model.save()
-    assert (tmp_path / "models" / "baseline.joblib").is_file()
+    artifact = tmp_path / "models" / "baseline.joblib"
+    assert artifact.is_file()
     loaded = BaselineModel.load()
     assert (loaded.C, loaded.min_df) == (3.0, 1)
     texts = ["the patient ward", "operating scalpel"]
     np.testing.assert_array_equal(loaded.predict_proba(texts), model.predict_proba(texts))
+
+    # Protocol 2 writes the class's module path as a plain-text GLOBAL operand.
+    current = f"c{BaselineModel.__module__}\nBaselineModel\n".encode()
+    legacy = b"chiring_bias_xai.models\nBaselineModel\n"
+    payload = pickle.dumps(model, protocol=2)
+    assert current in payload
+    artifact.write_bytes(payload.replace(current, legacy, 1))
+    np.testing.assert_array_equal(
+        BaselineModel.load().predict_proba(texts), model.predict_proba(texts)
+    )
 
 
 def test_load_takes_no_path_so_only_the_project_file_in_the_artifacts_directory_is_read():

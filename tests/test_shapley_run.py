@@ -8,7 +8,8 @@ import pandas as pd
 import pytest
 from fakes import Hashed
 
-from hiring_bias_xai import attribution, data
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "shapley_run.py"
 

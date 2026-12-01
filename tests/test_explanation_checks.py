@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 from fakes import BagOfWords
 
-from hiring_bias_xai import data
-from hiring_bias_xai import explanation_checks as checks
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import explanation_checks as checks
 
 
 @pytest.mark.parametrize(

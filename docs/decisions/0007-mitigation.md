@@ -1,6 +1,6 @@
 # 0007. Mitigation: scrubbed retraining and proxy-word masking
 
-Status: accepted. The first rule and the expected outcomes were written before any list was produced and before any condition was evaluated. The proxy rule was corrected once, after seeing the first list and before any evaluation (see the note of 2026-11-20). Implemented in `scripts/mitigation/train_scrubbed.py`, `src/hiring_bias_xai/proxy_words.py`, `scripts/mitigation/proxy_words.py`, `scripts/mitigation/mitigation.py` and `scripts/figures/figure_f7.py`; `fairness.paired_difference` gives the paired changes.
+Status: accepted. The first rule and the expected outcomes were written before any list was produced and before any condition was evaluated. The proxy rule was corrected once, after seeing the first list and before any evaluation (see the note of 2026-11-20). Implemented in `scripts/mitigation/train_scrubbed.py`, `src/hiring_bias_xai/mitigation/proxy_words.py`, `scripts/mitigation/proxy_words.py`, `scripts/mitigation/mitigation.py` and `scripts/figures/figure_f7.py`; `explain.fairness.paired_difference` gives the paired changes.
 
 ## Context
 
@@ -10,18 +10,18 @@ The explanations (ADR 0004) say the main model's score gap between women and men
 
 ### Scrubbed retraining
 
-The recipe of the main model (ADR 0002) with one change: the text. `data.scrub` is applied to the training and dev bios. Learning rate 3e-5 (the one chosen for the main model), 5 epochs, seed 42, the weights of the best dev macro-F1 restored. The checkpoint is saved as `deberta-scrubbed`, so the main model is not overwritten. The training log goes to `results/training_log_scrubbed.csv`. Dev macro-F1 is measured on scrubbed dev bios, so the choice of weights uses the scrubbed text only.
+The recipe of the main model (ADR 0002) with one change: the text. `data.bios.scrub` is applied to the training and dev bios. Learning rate 3e-5 (the one chosen for the main model), 5 epochs, seed 42, the weights of the best dev macro-F1 restored. The checkpoint is saved as `deberta-scrubbed`, so the main model is not overwritten. The training log goes to `results/training_log_scrubbed.csv`. Dev macro-F1 is measured on scrubbed dev bios, so the choice of weights uses the scrubbed text only.
 
 ### Proxy words: the rule
 
 Fixed here, before the list was computed. The input is `results/gap_decomposition.csv`, rows of the main model, and the gender-word sums of `results/gap_explained.json`. For each of the six showcase occupations, a word is a proxy word when all of these hold:
 
-1. It is not a gender word (`data.is_gendered_word`).
+1. It is not a gender word (`data.bios.is_gendered_word`).
 2. The 95% interval of its gap contribution excludes 0.
 3. Its contribution has the sign of the gender-word sum of that occupation. The word pushes the gap the same way as the pronouns do.
 4. It is one of the 5 words with the largest absolute contribution that pass 1 to 3 in that occupation. Ties go to the alphabetical order.
 
-The mask list is the union over the six occupations. It is saved with this rule in `results/proxy_words.json`. A model at inference does not know the occupation of a bio, so the whole list is applied to every bio. Masking deletes every whitespace-separated unit of the bio whose `data.word_core` is a word of the list.
+The mask list is the union over the six occupations. It is saved with this rule in `results/proxy_words.json`. A model at inference does not know the occupation of a bio, so the whole list is applied to every bio. Masking deletes every whitespace-separated unit of the bio whose `data.bios.word_core` is a word of the list.
 
 The list was chosen on the showcase subset, which is part of the test split. To keep the choice apart from the measurement, the masking condition is evaluated on the test bios outside the showcase subset.
 
@@ -31,7 +31,7 @@ The rule above is the first one, kept as written. It selected 26 words: an, and,
 
 The rule was corrected after seeing that list and before any condition was evaluated. Nothing is tuned after the evaluation. The corrected rule keeps conditions 1 to 3 and adds a use condition before the top 5:
 
-1. It is not a gender word (`data.is_gendered_word`).
+1. It is not a gender word (`data.bios.is_gendered_word`).
 2. The 95% interval of its gap contribution excludes 0.
 3. Its contribution has the sign of the gender-word sum of that occupation.
 4. The gender the gap favours (women when the gender-word sum is positive, men when it is negative) uses it at least 3 times as often as the other gender: (share of that gender's bios that contain it + 0.01) / (share of the other gender's bios + 0.01) is 3 or more. The shares are `freq_female` and `freq_male` of `results/gap_decomposition.csv`. The 0.01 keeps the ratio finite for a word one gender never uses.
@@ -52,7 +52,7 @@ Five conditions, one per row of F7:
 
 Every condition is scored on the same bios: the test split minus the showcase subset, so the five are comparable. (a) to (d) are also reported on the full test split, for continuity with the earlier tables. Per condition: macro-F1, accuracy, RMS TPR gap with the permutation null (gender shuffled within occupation, 1,000 shuffles, as in `scripts/explain/gap_statistics.py`), and the TPR gap of each showcase occupation, all with 95% bootstrap intervals (`fairness.evaluate`).
 
-Each condition also gets its change from (a) with a 95% interval from `fairness.paired_difference`: both conditions are scored on the same resampled bios, so the interval is that of the difference and is much narrower than the two intervals of the conditions side by side.
+Each condition also gets its change from (a) with a 95% interval from `explain.fairness.paired_difference`: both conditions are scored on the same resampled bios, so the interval is that of the difference and is much narrower than the two intervals of the conditions side by side.
 
 **Dietitian has no gap outside the showcase subset.** The test split holds 71 men dietitians and the showcase subset takes every one of them. Outside it, dietitian has no male bio, so its TPR gap, and with it the RMS TPR gap over 28 occupations, is undefined. Macro-F1 and accuracy use all 97,348 bios outside the subset. The RMS TPR gap, its null and the paired change of the gap use the 27 occupations that have both genders there. The dietitian gap is reported on the full test split only. This was found when the first report returned no number; it changes where the gap is measured and nothing in the rules above.
 

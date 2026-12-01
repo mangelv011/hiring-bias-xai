@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import llm_metrics
+from hiring_bias_xai.llm import llm_metrics
 
 COLUMNS = ["pid", "match", "arm", "group", "name_gender", "first", "yes", "reason"]
 

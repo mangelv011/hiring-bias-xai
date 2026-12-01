@@ -8,8 +8,9 @@ import pytest
 from fakes import FakeLLMServer
 from test_llm_run_script import SIZES, _load_script, setup  # noqa: F401  (fixture)
 
-from hiring_bias_xai import data, llm_audit
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.llm import llm_audit
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "llm" / "llm_analyse.py"
 

@@ -8,7 +8,8 @@ import pandas as pd
 import pytest
 from fakes import FakeClassifier, Hashed
 
-from hiring_bias_xai import data, first_names
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.data import first_names
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "counterfactual_gender.py"
 OCCUPATIONS = ["surgeon", "software_engineer", "composer", "dietitian", "nurse", "model"]

@@ -1,6 +1,6 @@
 import pytest
 
-from hiring_bias_xai.counterfactual import swap_gender
+from hiring_bias_xai.explain.counterfactual import swap_gender
 
 
 @pytest.mark.parametrize(

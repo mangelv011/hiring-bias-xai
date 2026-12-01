@@ -37,6 +37,7 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
+# Include the stage subpackages under the src-layout package.
 packages = ["src/hiring_bias_xai"]
 
 [[tool.uv.index]]

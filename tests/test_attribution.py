@@ -4,8 +4,9 @@ import numpy as np
 import pytest
 from fakes import BagOfWords, Hashed
 
-from hiring_bias_xai import attribution, data
-from hiring_bias_xai.models import log_odds
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
+from hiring_bias_xai.train.models import log_odds
 
 NURSE, SURGEON = data.OCCUPATIONS.index("nurse"), data.OCCUPATIONS.index("surgeon")
 

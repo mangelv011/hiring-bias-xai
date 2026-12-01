@@ -7,8 +7,9 @@ import pandas as pd
 import pytest
 from fakes import BagOfWords
 
-from hiring_bias_xai import attribution, data
-from hiring_bias_xai import explanation_checks as checks
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
+from hiring_bias_xai.explain import explanation_checks as checks
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "stability.py"
 NURSE = data.OCCUPATIONS.index("nurse")

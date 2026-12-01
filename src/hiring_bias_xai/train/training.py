@@ -11,7 +11,7 @@ from sklearn.metrics import f1_score
 from transformers import get_linear_schedule_with_warmup
 
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.models import DebertaModel, autocast
+from hiring_bias_xai.train.models import DebertaModel, autocast
 
 WARMUP_RATIO = 0.06
 # Every run goes through all epochs and keeps the weights of its best dev evaluation. A first

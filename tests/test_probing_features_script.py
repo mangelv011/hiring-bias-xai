@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import data
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.models import DebertaModel
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "probing_features.py"
 WORDS = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"]

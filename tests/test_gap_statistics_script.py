@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from hiring_bias_xai import data, fairness
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import fairness
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "gap_statistics.py"
 OCCUPATIONS = ["a", "b", "c", "d"]

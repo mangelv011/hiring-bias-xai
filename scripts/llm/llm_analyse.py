@@ -17,9 +17,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from hiring_bias_xai import llm_audit, llm_metrics, llm_plan, llm_profiles, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.counterfactual_effects import wilson_interval
+from hiring_bias_xai.explain.counterfactual_effects import wilson_interval
+from hiring_bias_xai.llm import llm_audit, llm_metrics, llm_plan, llm_profiles
 
 N_HAND_CHECK = 50
 MODEL_CARD = {

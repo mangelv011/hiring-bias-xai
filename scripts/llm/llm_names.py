@@ -7,8 +7,10 @@ dates, licence and attribution of the INE data (CC BY 4.0).
 
 from pathlib import Path
 
-from hiring_bias_xai import first_names, ine_names, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, artifacts_dir
+from hiring_bias_xai.data import first_names
+from hiring_bias_xai.llm import ine_names
 
 
 def main(results_dir: Path = RESULTS_DIR) -> None:

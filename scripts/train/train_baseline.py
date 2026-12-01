@@ -7,9 +7,11 @@ from pathlib import Path
 from joblib import Parallel, delayed
 from sklearn.metrics import f1_score
 
-from hiring_bias_xai import data, fairness, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR
-from hiring_bias_xai.models import BaselineModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import fairness
+from hiring_bias_xai.train.models import BaselineModel
 
 # The run must fit in 10 minutes, so the grid stays small. Dev macro-F1 rises with C and
 # peaks at C=256 for min_df=5 (0.720, 0.726, 0.729 at C=16, 64, 256). Off-grid checks: C=4 is

@@ -7,7 +7,7 @@ from transformers import (
     PreTrainedTokenizerFast,
 )
 
-from hiring_bias_xai import data
+from hiring_bias_xai.data import bios as data
 
 WORDS = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"]
 SPECIAL = ["[PAD]", "[CLS]", "[SEP]", "[UNK]"]

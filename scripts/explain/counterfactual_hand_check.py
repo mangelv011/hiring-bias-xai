@@ -11,8 +11,9 @@ reads it.
 import re
 from pathlib import Path
 
-from hiring_bias_xai import counterfactual, counterfactual_effects, data
 from hiring_bias_xai.config import RESULTS_DIR
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import counterfactual, counterfactual_effects
 
 N_BIOS = 50
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")

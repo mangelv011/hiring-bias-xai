@@ -6,9 +6,9 @@ import pandas as pd
 import pytest
 import torch
 
-from hiring_bias_xai import training
-from hiring_bias_xai.models import DebertaModel
-from hiring_bias_xai.training import seed_everything, train
+from hiring_bias_xai.train import training
+from hiring_bias_xai.train.models import DebertaModel
+from hiring_bias_xai.train.training import seed_everything, train
 
 # Two separable occupations: nurse bios say alpha, surgeon bios say gamma.
 NURSE, SURGEON = "nurse", "surgeon"

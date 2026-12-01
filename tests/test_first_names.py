@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from hiring_bias_xai import first_names
+from hiring_bias_xai.data import first_names
 
 
 def _archive(members: dict[str, str]) -> bytes:

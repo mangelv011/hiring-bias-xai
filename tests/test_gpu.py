@@ -12,7 +12,7 @@ def test_cuda_is_available():
 def test_a_network_on_the_gpu_gives_numpy_probabilities_and_representations(
     tiny_network, tiny_tokenizer
 ):
-    from hiring_bias_xai.models import DebertaModel
+    from hiring_bias_xai.train.models import DebertaModel
 
     model = DebertaModel(tiny_network().to("cuda"), tiny_tokenizer(64))
     texts = ["alpha beta", "gamma delta"]
@@ -26,8 +26,8 @@ def test_forward_passes_of_training_and_inference_run_in_bfloat16_on_the_gpu(
     tiny_network, tiny_tokenizer
 ):
     # Mixed precision: matrix products in bf16, weights in fp32.
-    from hiring_bias_xai.models import DebertaModel
-    from hiring_bias_xai.training import train
+    from hiring_bias_xai.train.models import DebertaModel
+    from hiring_bias_xai.train.training import train
 
     model = DebertaModel(tiny_network().to("cuda"), tiny_tokenizer(64))
     seen = []
@@ -49,8 +49,8 @@ def test_forward_passes_of_training_and_inference_run_in_bfloat16_on_the_gpu(
 @pytest.mark.slow
 def test_the_trained_checkpoint_predicts_ten_real_bios_twice_with_identical_outputs():
     # Needs the checkpoint that scripts/train/train_deberta.py saves and the real dataset.
-    from hiring_bias_xai import data
-    from hiring_bias_xai.models import DebertaModel
+    from hiring_bias_xai.data import bios as data
+    from hiring_bias_xai.train.models import DebertaModel
 
     texts = list(data.load_split("test")["text"][:10])
     model = DebertaModel.load()
@@ -66,7 +66,7 @@ def test_the_trained_checkpoint_predicts_ten_real_bios_twice_with_identical_outp
 def test_representations_run_in_bfloat16_on_the_gpu_and_come_back_as_float32(
     tiny_network, tiny_tokenizer
 ):
-    from hiring_bias_xai.models import DebertaModel
+    from hiring_bias_xai.train.models import DebertaModel
 
     model = DebertaModel(tiny_network().to("cuda"), tiny_tokenizer(64))
     seen = []
@@ -78,7 +78,7 @@ def test_representations_run_in_bfloat16_on_the_gpu_and_come_back_as_float32(
 
 @pytest.mark.gpu
 def test_logits_run_in_bfloat16_on_the_gpu_and_come_back_as_float32(tiny_network, tiny_tokenizer):
-    from hiring_bias_xai.models import DebertaModel
+    from hiring_bias_xai.train.models import DebertaModel
 
     model = DebertaModel(tiny_network().to("cuda"), tiny_tokenizer(64))
     seen = []

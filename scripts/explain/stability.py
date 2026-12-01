@@ -29,10 +29,12 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hiring_bias_xai import attribution, data, results
-from hiring_bias_xai import explanation_checks as checks
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
+from hiring_bias_xai.explain import explanation_checks as checks
+from hiring_bias_xai.train.models import DebertaModel
 
 SCREENER = "deberta"
 SAMPLE_FILE = "stability_sample_ids.csv"

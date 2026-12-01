@@ -1,6 +1,6 @@
 # 0005. Counterfactual gender swap, residual cues and the removal control
 
-Status: accepted. Implemented in `src/hiring_bias_xai/counterfactual.py` (swap and cues), `counterfactual_effects.py` (metrics), `first_names.py` (name list); run by `scripts/explain/counterfactual_gender.py`, drawn by `scripts/figures/figure_f4.py`.
+Status: accepted. Implemented in `src/hiring_bias_xai/explain/counterfactual.py` (swap and cues), `src/hiring_bias_xai/explain/counterfactual_effects.py` (metrics), `src/hiring_bias_xai/data/first_names.py` (name list); run by `scripts/explain/counterfactual_gender.py`, drawn by `scripts/figures/figure_f4.py`.
 
 ## Context
 
@@ -20,7 +20,7 @@ Changing only the gender of a candidate and checking whether the decision change
 - Male: father(s), dad(s), husband(s), actor(s), businessman/men, son(s), brother(s), boy(s), boyfriend, man, men, gentleman/men, king(s), chairman/men, spokesman, congressman, policeman, salesman, waiter, steward, grandfather, grandpa, uncle, nephew, groom, widower, sir, prince, male(s), patriarch, guy(s).
 - A first name: the first word of a span that spaCy's entity recogniser labels PERSON, when that word is in the SSA list (names with at least 10,000 births in 1880 to 2025, 2,808 names; data card). The first rule used the tagger's proper-noun tag and flagged 1,072 of the 1,721 bios; place names on the list (America 24 bios, Austin 8, Asia 7) were among the commonest cues. That count was seen before reading any swapped bio. The rule was then changed to the entity recogniser, and the 225 noun and 631 name flags in `results/counterfactual_gender.json` come from the final rule. The recogniser misses some lone first names (it labelled "Maria" as an organisation and a place in short test sentences), so the name flag is a lower bound. A surname that is also a first name counts.
 
-**Removal control.** `data.scrub`, the De-Arteaga et al. (2019) list: the same bios with the gendered pronouns and titles deleted.
+**Removal control.** `data.bios.scrub`, the De-Arteaga et al. (2019) list: the same bios with the gendered pronouns and titles deleted.
 
 **Metrics**, per screener (main and baseline model), per showcase occupation and pooled, on all 1,721 showcase bios and on the unflagged ones, with 95% percentile bootstrap intervals over bios (1,000 resamples, `config.SEED`):
 

@@ -22,9 +22,12 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from hiring_bias_xai import data, fairness, gap_statistics, proxy_words, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import RESULTS_DIR, SEED
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import fairness, gap_statistics
+from hiring_bias_xai.mitigation import proxy_words
+from hiring_bias_xai.train.models import DebertaModel
 
 CONDITIONS = {
     "a": {"model": "deberta", "text": "original"},

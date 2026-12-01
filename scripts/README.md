@@ -2,6 +2,8 @@
 
 The tables follow the reproduction order. Read the [command arguments](../docs/results.md#reproduce-every-result) before running a stage. Outputs are relative to `results/` unless marked `HBX_ARTIFACTS`.
 
+The [Python package](../src/hiring_bias_xai/) mirrors the data, train, explain, mitigation and LLM stages. Figure scripts use the shared plotting and results modules.
+
 ## Data and models
 
 | Script | Job | Main outputs | Report section |

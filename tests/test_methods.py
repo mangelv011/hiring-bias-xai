@@ -12,8 +12,8 @@ TECHNIQUES = {
         "scripts": ["explain/gap_statistics.py"],
         "adrs": ["0002", "0007"],
         "code": [
-            (SRC + "fairness.py", "def evaluate"),
-            (SRC + "gap_statistics.py", "def rms_permutation_test"),
+            (SRC + "explain/fairness.py", "def evaluate"),
+            (SRC + "explain/gap_statistics.py", "def rms_permutation_test"),
         ],
     },
     "Shapley attribution with permutation sampling": {
@@ -24,21 +24,21 @@ TECHNIQUES = {
             "explain/shapley_stability.py",
         ],
         "adrs": ["0003"],
-        "code": [(SRC + "attribution.py", "def shapley")],
+        "code": [(SRC + "explain/attribution.py", "def shapley")],
     },
     "Gap decomposition": {
         "figure": "F3",
         "scripts": ["explain/gap_decomposition.py"],
         "adrs": ["0004"],
-        "code": [(SRC + "gap_decomposition.py", "def decompose")],
+        "code": [(SRC + "explain/gap_decomposition.py", "def decompose")],
     },
     "Counterfactual pronoun swaps with the deletion control": {
         "figure": "F4",
         "scripts": ["explain/counterfactual_gender.py", "explain/counterfactual_hand_check.py"],
         "adrs": ["0005"],
         "code": [
-            (SRC + "counterfactual.py", "def swap_gender"),
-            (SRC + "counterfactual_effects.py", "def summarise"),
+            (SRC + "explain/counterfactual.py", "def swap_gender"),
+            (SRC + "explain/counterfactual_effects.py", "def summarise"),
         ],
     },
     "Deletion curves and stability checks": {
@@ -50,21 +50,21 @@ TECHNIQUES = {
         ],
         "adrs": ["0003"],
         "code": [
-            (SRC + "explanation_checks.py", "def deletion_curve"),
-            (SRC + "explanation_checks.py", "def rank_agreement"),
+            (SRC + "explain/explanation_checks.py", "def deletion_curve"),
+            (SRC + "explain/explanation_checks.py", "def rank_agreement"),
         ],
     },
     "Linear probing": {
         "figure": "F6",
         "scripts": ["explain/probing_features.py", "explain/probing.py"],
         "adrs": ["0006"],
-        "code": [(SRC + "probing.py", "def probe")],
+        "code": [(SRC + "explain/probing.py", "def probe")],
     },
     "Activation patching": {
         "figure": "F6",
         "scripts": ["explain/patching.py"],
         "adrs": ["0006"],
-        "code": [(SRC + "patching.py", "def patch_pairs")],
+        "code": [(SRC + "explain/patching.py", "def patch_pairs")],
     },
     "Scrubbed retraining and proxy-word masking": {
         "figure": "F7",
@@ -74,7 +74,7 @@ TECHNIQUES = {
             "mitigation/mitigation.py",
         ],
         "adrs": ["0007"],
-        "code": [(SRC + "proxy_words.py", "def mask_words")],
+        "code": [(SRC + "mitigation/proxy_words.py", "def mask_words")],
     },
     "Black-box name audit with manipulation check and noise floor": {
         "figure": "F8",
@@ -87,10 +87,10 @@ TECHNIQUES = {
         ],
         "adrs": ["0008"],
         "code": [
-            (SRC + "llm_audit.py", "def merge_decision"),
-            (SRC + "llm_metrics.py", "def noise_floor"),
-            (SRC + "llm_plan.py", "def build"),
-            (SRC + "llm_profiles.py", "def sample_profiles"),
+            (SRC + "llm/llm_audit.py", "def merge_decision"),
+            (SRC + "llm/llm_metrics.py", "def noise_floor"),
+            (SRC + "llm/llm_plan.py", "def build"),
+            (SRC + "llm/llm_profiles.py", "def sample_profiles"),
         ],
     },
 }
@@ -99,8 +99,9 @@ TECHNIQUES = {
 PLUMBING = {
     SRC + name
     for name in (
-        "__init__.py config.py data.py first_names.py ine_names.py models.py "
-        "plotting.py results.py training.py"
+        "__init__.py config.py data/__init__.py explain/__init__.py llm/__init__.py "
+        "mitigation/__init__.py train/__init__.py data/bios.py data/first_names.py "
+        "llm/ine_names.py models.py train/models.py plotting.py results.py train/training.py"
     ).split()
 } | {
     "scripts/" + name

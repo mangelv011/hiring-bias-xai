@@ -1,6 +1,6 @@
 import pytest
 
-from hiring_bias_xai import ine_names
+from hiring_bias_xai.llm import ine_names
 
 
 def _first_name_sheet(countries: dict) -> list[list]:

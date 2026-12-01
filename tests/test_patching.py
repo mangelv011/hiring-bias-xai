@@ -1,8 +1,9 @@
 import numpy as np
 import pytest
 
-from hiring_bias_xai import models, patching
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.explain import patching
+from hiring_bias_xai.train import models
+from hiring_bias_xai.train.models import DebertaModel
 
 
 def test_restored_share_is_the_patched_change_over_the_swap_change():

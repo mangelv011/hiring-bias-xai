@@ -6,8 +6,10 @@ import pandas as pd
 import pytest
 from fakes import Hashed
 
-from hiring_bias_xai import attribution, data, gap_decomposition, results
+from hiring_bias_xai import results
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution, gap_decomposition
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "gap_decomposition.py"
 MALE_DOMINATED = ["surgeon", "composer", "software_engineer"]

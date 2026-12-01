@@ -5,7 +5,7 @@ from collections.abc import Sequence
 import numpy as np
 
 from hiring_bias_xai.config import SEED
-from hiring_bias_xai.models import DebertaModel, log_odds
+from hiring_bias_xai.train.models import DebertaModel, log_odds
 
 N_BOOT = 1000
 POSITION_SETS = ("differing", "others", "all")

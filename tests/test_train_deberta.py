@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 import torch
 
-from hiring_bias_xai import data
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.train.models import DebertaModel
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "train" / "train_deberta.py"
 

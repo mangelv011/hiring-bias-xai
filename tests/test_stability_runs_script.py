@@ -8,8 +8,9 @@ import pytest
 import torch
 from fakes import Hashed
 
-from hiring_bias_xai import attribution, data
-from hiring_bias_xai.models import DebertaModel
+from hiring_bias_xai.data import bios as data
+from hiring_bias_xai.explain import attribution
+from hiring_bias_xai.train.models import DebertaModel
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "explain" / "stability_runs.py"
 PILOT = {
@@ -149,7 +150,7 @@ def test_every_bio_is_seeded_with_its_variant_seed_and_its_position_in_the_whole
 def test_the_sample_is_the_seed_42_stratified_sample_saved_in_subset_order(run):
     ids = _sample_ids(run("deberta-seed7"))
     table = pd.DataFrame(BIOS, columns=["id", "text", "occupation"]).assign(gender=GENDERS)
-    from hiring_bias_xai import explanation_checks as checks
+    from hiring_bias_xai.explain import explanation_checks as checks
 
     expected = table["id"].iloc[checks.stratified_sample(table, 4, 42)].tolist()
     assert ids == expected

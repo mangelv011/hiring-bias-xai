@@ -2,8 +2,8 @@ import json
 
 from fakes import FakeLLMServer
 
-from hiring_bias_xai import llm_audit
 from hiring_bias_xai.config import SEED
+from hiring_bias_xai.llm import llm_audit
 
 MESSAGES = [{"role": "user", "content": "hello"}]
 
