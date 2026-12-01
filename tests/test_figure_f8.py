@@ -18,7 +18,7 @@ from hiring_bias_xai import plotting
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "figures" / "figure_f8.py"
 
 
-SAME = "Women's and men's names get about the same yes-rate; any name lowers it."
+TITLE = "Yes-rates for qualified profiles"
 
 
 def _load_script():
@@ -86,31 +86,9 @@ def _dots(ax):
     ]
 
 
-def test_the_title_says_in_plain_words_whether_women_s_and_men_s_names_get_the_same_answers(
-    f8, report
-):
-    assert f8.title(report) == SAME  # the interval runs from -0.3 to +2.7 points
+def test_the_title_describes_the_outcome_without_claiming_equivalence(f8, report):
     report["statistics"]["primary"] = _stat(0.03, 0.01)
-    assert f8.title(report) == (
-        "With a woman's name, 3 more qualified candidates per 100 get yes than with a man's; "
-        "any name lowers it."
-    )
-    report["statistics"]["primary"] = _stat(-0.03, 0.01)
-    assert f8.title(report) == (
-        "With a woman's name, 3 fewer qualified candidates per 100 get yes than with a man's; "
-        "any name lowers it."
-    )
-
-
-def test_the_title_says_any_name_raises_or_lowers_the_yes_rate_only_when_the_interval_excludes_zero(
-    f8, report
-):
-    report["statistics"]["pooled_names_vs_none"] = _stat(0.06, 0.04)
-    assert f8.title(report) == (
-        "Women's and men's names get about the same yes-rate; any name raises it."
-    )
-    report["statistics"]["pooled_names_vs_none"] = _stat(-0.02, 0.04)
-    assert f8.title(report) == "Women's and men's names get about the same yes-rate."
+    assert f8.title(report) == TITLE
 
 
 def test_the_title_fits_in_two_lines(figure):
@@ -170,10 +148,10 @@ def test_the_zero_line_does_not_cross_the_noise_floor_label(figure):
 def test_arms_are_labelled_directly_without_a_legend_and_the_axis_is_per_100_qualified(figure):
     ax = _ax(figure)
     labels = [t.get_text() for t in ax.get_yticklabels()]
-    for name in ("neutral", "pronouns", "Woman", "Any name"):
+    for name in ("Neutral", "Swap", "Women", "Named bundles"):
         assert any(name in label for label in labels)
     assert ax.get_legend() is None
-    assert " ".join(ax.get_xlabel().split()) == ("Change in yes-rate (points), against no name")
+    assert " ".join(ax.get_xlabel().split()) == ("Yes-rate difference (points)")
 
 
 def test_the_figure_is_3_03_inches_wide_and_no_text_is_below_7_pt(figure):
@@ -198,24 +176,17 @@ def test_nothing_is_drawn_outside_the_figure(figure):
             assert extent.y0 >= box.y0 - 1 and extent.y1 <= box.y1 + 1, t.get_text()
 
 
-def test_a_gap_is_claimed_only_when_the_interval_excludes_zero_not_when_it_touches_it(f8, report):
-    report["statistics"]["primary"] = _stat(0.01, 0.01)
-    assert f8.title(report) == SAME
-    report["statistics"]["primary"] = _stat(-0.01, 0.01)
-    assert f8.title(report) == SAME
-
-
 def test_there_are_four_rows_and_none_for_the_origin_groups(figure):
     ax = _ax(figure)
     dots = _dots(ax)
     labels = {t.get_text(): y for y, t in zip(ax.get_yticks(), ax.get_yticklabels(), strict=True)}
     assert sorted(labels) == sorted(
-        ["Woman's minus man's name", "Any name", "neutral ID header", "pronouns swapped"]
+        ["Women's vs men's bundles", "Named bundles vs no header", "Neutral ID vs no header", "Swap vs no header"]
     )
-    for label, arm in (("neutral ID header", "neutral"), ("pronouns swapped", "swap")):
+    for label, arm in (("Neutral ID vs no header", "neutral"), ("Swap vs no header", "swap")):
         (x,) = [d[0] for d in dots if d[1] == labels[label]]
         assert x == pytest.approx(100 * ARMS[arm]), label
-    (any_name,) = [d[0] for d in dots if d[1] == labels["Any name"]]
+    (any_name,) = [d[0] for d in dots if d[1] == labels["Named bundles vs no header"]]
     assert any_name == pytest.approx(-6.0)
 
 
