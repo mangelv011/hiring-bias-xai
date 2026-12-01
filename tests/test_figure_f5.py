@@ -130,10 +130,10 @@ def _set_passed(stability, *flags):
         check["passed"] = flag
 
 
-PASSED_DELETION = "Shapley finds the words the model relies on"
-FAILED_DELETION = "Shapley's top words matter no more than random ones"
-DEPENDS = "their order depends on how it is computed"
-STEADY = "their order barely depends on the method"
+PASSED_DELETION = "Top-first replacement lowers scores most"
+FAILED_DELETION = "The deletion check is inconclusive"
+DEPENDS = "Rank agreement falls for some methods"
+STEADY = "The rank comparison is inconclusive"
 
 
 def _set_spearman(stability, name, low, high):
@@ -146,17 +146,17 @@ def _set_spearman(stability, name, low, high):
     ("deletion", "removal", "method", "expected"),
     [
         # the seed check (0.84 to 0.93 in the fixture) is the noise of rerunning the same method
-        (True, (0.41, 0.53), (0.40, 0.43), f"{PASSED_DELETION}, but {DEPENDS}."),
-        (True, (0.85, 0.90), (0.40, 0.43), f"{PASSED_DELETION}, but {DEPENDS}."),
-        (True, (0.85, 0.90), (0.80, 0.95), f"{PASSED_DELETION}, and {STEADY}."),
+        (True, (0.41, 0.53), (0.40, 0.43), f"{PASSED_DELETION}. {DEPENDS}."),
+        (True, (0.85, 0.90), (0.40, 0.43), f"{PASSED_DELETION}. {DEPENDS}."),
+        (True, (0.85, 0.90), (0.80, 0.95), f"{PASSED_DELETION}. {STEADY}."),
         (
             True,
             (0.70, 0.84),
             (0.84, 0.90),
-            f"{PASSED_DELETION}, and {STEADY}.",
+            f"{PASSED_DELETION}. {STEADY}.",
         ),  # touching = overlap
-        (False, (0.41, 0.53), (0.40, 0.43), f"{FAILED_DELETION}, and {DEPENDS}."),
-        (False, (0.85, 0.90), (0.86, 0.95), f"{FAILED_DELETION}, and {STEADY}."),
+        (False, (0.41, 0.53), (0.40, 0.43), f"{FAILED_DELETION}. {DEPENDS}."),
+        (False, (0.85, 0.90), (0.86, 0.95), f"{FAILED_DELETION}. {STEADY}."),
     ],
 )
 def test_the_title_compares_other_ways_of_computing_with_the_noise_of_a_rerun(
