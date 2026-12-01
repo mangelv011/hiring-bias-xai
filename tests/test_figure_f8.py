@@ -88,7 +88,7 @@ def _dots(ax):
 
 def test_the_title_describes_the_outcome_without_claiming_equivalence(f8, report):
     report["statistics"]["primary"] = _stat(0.03, 0.01)
-    assert f8.title(report) == TITLE
+    assert f8.build(report)._suptitle.get_text() == TITLE
 
 
 def test_the_title_fits_in_two_lines(figure):
@@ -181,7 +181,12 @@ def test_there_are_four_rows_and_none_for_the_origin_groups(figure):
     dots = _dots(ax)
     labels = {t.get_text(): y for y, t in zip(ax.get_yticks(), ax.get_yticklabels(), strict=True)}
     assert sorted(labels) == sorted(
-        ["Women's vs men's bundles", "Named bundles vs no header", "Neutral ID vs no header", "Swap vs no header"]
+        [
+            "Women's vs men's bundles",
+            "Named bundles vs no header",
+            "Neutral ID vs no header",
+            "Swap vs no header",
+        ]
     )
     for label, arm in (("Neutral ID vs no header", "neutral"), ("Swap vs no header", "swap")):
         (x,) = [d[0] for d in dots if d[1] == labels[label]]
